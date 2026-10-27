@@ -4,83 +4,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#18091d">
-    <title>Para ti, mi amor ❤️</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#17152e">
+    <meta name="description" content="Una sorpresa romántica para mi Ana.">
+    <title>Para mi Ana 💗</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-    <!-- Pantalla de entrada -->
-    <div class="pantalla-entrada" id="pantallaEntrada">
-        <div class="tarjeta-entrada">
-            <div class="corazon-entrada">♡</div>
-
-            <p>He preparado algo muy especial para ti...</p>
+    <!-- PANTALLA DE ENTRADA -->
+    <section class="pantalla-entrada" id="pantallaEntrada">
+        <div class="entrada-contenido">
+            <div class="entrada-corazon">💗</div>
             <h1>Para mi Ana 💗</h1>
-            <p>Pero primero, dime tu nombre, mi amor.</p>
+            <p>Hay una sorpresa especial esperando por ti...</p>
 
+            <label for="nombrePersona">Escribe tu nombre para abrirla</label>
             <input
                 type="text"
                 id="nombrePersona"
-                placeholder="Escribe tu nombre..."
+                placeholder="Tu nombre aquí..."
                 autocomplete="off"
+                maxlength="40"
             >
 
-            <p id="errorNombre" class="error-nombre"></p>
+            <p id="errorNombre" class="error-nombre" role="alert"></p>
 
-            <button id="botonEntrar" type="button">
+            <button type="button" id="botonEntrar">
                 Abrir mi sorpresa ♡
             </button>
         </div>
-    </div>
+    </section>
 
-    <!-- Fondo de estrellas -->
-    <div class="estrellas">
+    <!-- FONDO DE ESTRELLAS -->
+    <div class="estrellas" aria-hidden="true">
         <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
-        <span>✦</span><span>⋆</span><span>✧</span><span>✦</span>
-        <span>✧</span><span>✦</span><span>⋆</span><span>✧</span>
-        <span>✦</span><span>✧</span><span>✦</span><span>⋆</span>
-        <span>✧</span><span>✦</span><span>✧</span><span>✦</span>
-        <span>⋆</span><span>✧</span><span>✦</span><span>✧</span>
-        <span>✦</span><span>⋆</span><span>✧</span><span>✦</span>
-        <span>✧</span><span>✦</span><span>⋆</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
     </div>
 
-    <!-- Contenido romántico -->
+    <!-- PANTALLA DEL CORAZÓN -->
     <main class="contenido" id="contenido">
 
-        <!-- Frases románticas -->
-        <div class="frase frase1">Eres mi persona favorita ❤️</div>
-        <div class="frase frase2">Tú haces más bonita mi vida ✨</div>
-        <div class="frase frase3">Mi lugar favorito es contigo 💗</div>
-        <div class="frase frase4">Te elegiría mil veces 💫</div>
-        <div class="frase frase5">Eres mi casualidad más bonita 💖</div>
-        <div class="frase frase6">Mi corazón te pertenece 💘</div>
-        <div class="frase frase7">Tú eres mi lugar seguro 🫶🏻</div>
-        <div class="frase frase8">Mi felicidad tiene tu nombre 💓</div>
+        <!-- FRASES -->
+        <div class="frase frase1">Eres mi lugar favorito en el mundo 💗</div>
+        <div class="frase frase2">Mi casualidad más bonita ✨</div>
+        <div class="frase frase3">Contigo todo es más especial ❤️</div>
+        <div class="frase frase4">Mi sonrisa tiene mucho de ti 🌷</div>
+        <div class="frase frase5">Te elegiría una y mil veces 💞</div>
+        <div class="frase frase6">Eres mi pensamiento favorito 💭</div>
+        <div class="frase frase7">Mi corazón sonríe contigo 💖</div>
+        <div class="frase frase8">Quiero crear mil recuerdos a tu lado 🌙</div>
+        <div class="frase frase9">Tú haces bonito lo cotidiano 🌸</div>
+        <div class="frase frase10">Mi Ana, eres muy especial para mí 🥹</div>
+        <div class="frase frase11">Tu felicidad también es la mía 💕</div>
+        <div class="frase frase12">Eres una de mis historias favoritas 📖</div>
+        <div class="frase frase13">Gracias por existir, mi princesa 👑</div>
+        <div class="frase frase14">Mi lugar seguro también puede ser un abrazo tuyo 🫂</div>
+        <div class="frase frase15">Quiero seguir compartiendo la vida contigo 🌹</div>
+        <div class="frase frase16">Te amo, mi Ana ❤️</div>
 
-        <div class="frase frase9">Eres lo más bonito de mi vida 🌹</div>
-        <div class="frase frase10">A tu lado todo tiene sentido 💞</div>
-        <div class="frase frase11">Mi presente y mi futuro eres tú ♾️</div>
-        <div class="frase frase12">Gracias por existir, mi amor 🥹</div>
-        <div class="frase frase13">Quiero miles de recuerdos contigo 💌</div>
-        <div class="frase frase14">Tú haces latir mi corazón 💓</div>
-      
-        <div class="frase frase16">Siempre habrá un lugar para ti en mí 💕</div>
-
-        <!-- Corazón principal -->
+        <!-- CORAZÓN CENTRAL -->
         <div class="heart">
             <p>Te amo, mi Ana ❤️</p>
         </div>
 
-        <!-- Mensaje final -->
-        <p class="mensaje-final">
-            Mi Ana bonita, te elegiría una y mil veces.<br>
-            Gracias por hacer tan bonita mi vida. ♡
-        </p>
+        <!-- BOTÓN SIGUIENTE -->
+        <button type="button" id="botonSiguiente" class="boton-siguiente">
+            Siguiente ✨
+        </button>
 
     </main>
 
-    <script src="script.js"></script>
+    <!-- MENÚ DE EXPERIENCIAS -->
+    <section
+        id="menuRomantico"
+        class="menu-romantico"
+        aria-hidden="true"
+    >
+        <div class="menu-contenedor">
+
+            <p class="menu-etiqueta">HECHO CON AMOR 💗</p>
+            <h1>Una sorpresa para mi Ana</h1>
+            <p class="menu-descripcion">
+                Elige lo que quieres descubrir, mi amor.
+            </p>
+
+            <div id="opcionesMenu" class="opciones-menu">
+
+                <!-- ABRE carta.html -->
+                <button
+                    type="button"
+                    class="opcion-romantica"
+                    onclick="window.location.href='./carta.html'"
+                >
+                    <span class="opcion-icono">💌</span>
+                    <span class="opcion-titulo">Carta interactiva</span>
+                    <span class="opcion-descripcion">
+                        Unas palabras para ti
+                    </span>
+                </button>
+
+                <!-- ABRE cancion.html -->
+                <button
+                    type="button"
+                    class="opcion-romantica"
+                    onclick="window.location.href='./cancion.html'"
+                >
+                    <span class="opcion-icono">🎶</span>
+                    <span class="opcion-titulo">Canción romántica</span>
+                    <span class="opcion-descripcion">
+                        Una canción para nosotros
+                    </span>
+                </button>
+
+                <!-- ABRE jardin.html -->
+                <button
+                    type="button"
+                    class="opcion-romantica"
+                    onclick="window.location.href='./jardin.html'"
+                >
+                    <span class="opcion-icono">🌹</span>
+                    <span class="opcion-titulo">Jardín Mágico</span>
+                    <span class="opcion-descripcion">
+                        Descubre las flores de nuestro amor 🌸
+                    </span>
+                </button>
+
+            </div>
+
+            <!-- VOLVER AL CORAZÓN -->
+            <button
+                type="button"
+                id="botonVolverCorazon"
+                class="boton-volver-corazon"
+            >
+                Volver al corazón ❤️
+            </button>
+
+        </div>
+    </section>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script src="./script.js"></script>
+
 </body>
 </html>

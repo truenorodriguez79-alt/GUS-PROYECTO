@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#190d29">
+    <meta name="description" content="Un jardín mágico lleno de flores rosas y razones para amar a mi Ana.">
+    <title>Jardín Mágico para mi Ana 🌹</title>
+    <link rel="stylesheet" href="./jardin.css">
+</head>
+<body>
+
+    <div class="fondo-jardin" aria-hidden="true">
+        <div class="luna"></div>
+        <div class="estrellas" id="estrellas"></div>
+        <div class="resplandor"></div>
+    </div>
+
+    <main class="jardin-contenedor">
+        <header class="encabezado-jardin">
+            <a class="corazon-superior" href="./index.html#menu" aria-label="Volver al menú">♡</a>
+
+            <p class="etiqueta">UN RINCÓN HECHO PARA TI</p>
+            <h1>Jardín <span>Mágico</span></h1>
+            <p class="para-ana">Para mi Ana 💗</p>
+
+            <p class="introduccion">
+                He sembrado estas flores pensando en ti.
+                Toca cada una y descubre una razón por la que te quiero. 🌸
+            </p>
+        </header>
+
+        <section class="progreso-contenedor" aria-label="Progreso del jardín">
+            <div class="progreso-texto">
+                <span>Flores descubiertas 🌷</span>
+                <span id="contador">0 de 12</span>
+            </div>
+
+            <div
+                class="barra-progreso"
+                id="barraProgreso"
+                role="progressbar"
+                aria-label="Flores descubiertas"
+                aria-valuemin="0"
+                aria-valuemax="12"
+                aria-valuenow="0"
+            >
+                <div class="barra-relleno" id="barraRelleno"></div>
+            </div>
+        </section>
+
+        <section class="jardin" aria-label="Flores mágicas para descubrir">
+            <button class="flor" type="button" data-index="0" aria-label="Descubrir flor 1">
+                <span class="brillo-flor">✦</span>
+                <span class="flor-icono">🌹</span>
+                <span class="flor-numero">Flor 01</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="1" aria-label="Descubrir flor 2">
+                <span class="brillo-flor">✧</span>
+                <span class="flor-icono">🌸</span>
+                <span class="flor-numero">Flor 02</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="2" aria-label="Descubrir flor 3">
+                <span class="brillo-flor">✦</span>
+                <span class="flor-icono">🌷</span>
+                <span class="flor-numero">Flor 03</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="3" aria-label="Descubrir flor 4">
+                <span class="brillo-flor">✧</span>
+                <span class="flor-icono">🌺</span>
+                <span class="flor-numero">Flor 04</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="4" aria-label="Descubrir flor 5">
+                <span class="brillo-flor">✦</span>
+                <span class="flor-icono">🌸</span>
+                <span class="flor-numero">Flor 05</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="5" aria-label="Descubrir flor 6">
+                <span class="brillo-flor">✧</span>
+                <span class="flor-icono">🌹</span>
+                <span class="flor-numero">Flor 06</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="6" aria-label="Descubrir flor 7">
+                <span class="brillo-flor">✦</span>
+                <span class="flor-icono">🌷</span>
+                <span class="flor-numero">Flor 07</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="7" aria-label="Descubrir flor 8">
+                <span class="brillo-flor">✧</span>
+                <span class="flor-icono">🌺</span>
+                <span class="flor-numero">Flor 08</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="8" aria-label="Descubrir flor 9">
+                <span class="brillo-flor">✦</span>
+                <span class="flor-icono">🌹</span>
+                <span class="flor-numero">Flor 09</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="9" aria-label="Descubrir flor 10">
+                <span class="brillo-flor">✧</span>
+                <span class="flor-icono">🌸</span>
+                <span class="flor-numero">Flor 10</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="10" aria-label="Descubrir flor 11">
+                <span class="brillo-flor">✦</span>
+                <span class="flor-icono">🌷</span>
+                <span class="flor-numero">Flor 11</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+
+            <button class="flor" type="button" data-index="11" aria-label="Descubrir flor 12">
+                <span class="brillo-flor">✧</span>
+                <span class="flor-icono">🌹</span>
+                <span class="flor-numero">Flor 12</span>
+                <span class="flor-estado">Tócame ♡</span>
+            </button>
+        </section>
+
+        <p class="mensaje-ayuda" id="mensajeAyuda">
+            Cada flor guarda unas palabras que nacieron pensando en ti. 💌
+        </p>
+
+        <section class="sorpresa-final" id="sorpresaFinal" hidden>
+            <div class="final-corazon">💗</div>
+            <p class="final-etiqueta">HAS HECHO FLORECER MI UNIVERSO</p>
+            <h2>Mi flor más bonita eres tú</h2>
+            <p>
+                Mi Ana, podría llenar mil jardines de flores rosas
+                y aun así ninguno sería tan bonito como tenerte en mi vida.
+                Gracias por ser tú, por existir y por regalarme tantos motivos
+                para sonreír. Si volviera a empezar, volvería a elegirte. 🌹
+            </p>
+            <p class="final-firma">Con todo mi amor, para ti. ♡</p>
+            <button type="button" id="botonFinal" class="boton-final">
+                Volver a leer mis razones 💌
+            </button>
+        </section>
+
+        <footer class="pie-jardin">
+            <p>Un jardín de flores rosas, creado para mi Ana. 💗</p>
+            <a href="./index.html#menu" class="boton-regresar">Volver a nuestra sorpresa ♡</a>
+        </footer>
+    </main>
+
+    <div
+        class="modal-razon"
+        id="modalRazon"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloRazon"
+        aria-describedby="textoRazon"
+        hidden
+    >
+        <div class="modal-contenido">
+            <button
+                type="button"
+                class="cerrar-modal"
+                id="cerrarModal"
+                aria-label="Cerrar mensaje"
+            >×</button>
+
+            <div class="modal-flor" id="modalFlor">🌹</div>
+            <p class="modal-etiqueta">UNA RAZÓN PARA QUERERTE</p>
+            <h2 id="tituloRazon">Para mi Ana</h2>
+            <p id="textoRazon"></p>
+            <button type="button" class="boton-descubrir" id="siguienteFlor">
+                Seguir descubriendo 🌸
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const razones = [
+            {
+                titulo: "Tu forma de ser 💗",
+                texto: "Te quiero por ser tú, por esa esencia tan tuya que te hace diferente y tan especial para mí."
+            },
+            {
+                titulo: "Tu sonrisa 🌸",
+                texto: "Porque tu sonrisa puede mejorar mis días y convertir un momento sencillo en un recuerdo bonito."
+            },
+            {
+                titulo: "La paz que me das 🌷",
+                texto: "Porque hablar contigo y sentirte cerca hace que muchas cosas pesen menos. Eres alguien muy especial en mi vida."
+            },
+            {
+                titulo: "Tu corazón 🌹",
+                texto: "Porque me gusta la persona que eres y la manera en que puedes hacer especiales los pequeños momentos."
+            },
+            {
+                titulo: "Nuestros momentos ✨",
+                texto: "Porque cada recuerdo bonito contigo tiene un lugar en mi corazón y me dan ganas de crear muchos más."
+            },
+            {
+                titulo: "Tu manera de hacerme feliz 💕",
+                texto: "Porque a veces basta un mensaje tuyo para sacarme una sonrisa y hacer que piense en ti durante el día."
+            },
+            {
+                titulo: "Lo que estamos construyendo 💌",
+                texto: "Porque me importa nuestra historia y quiero seguir cuidando lo que compartimos, paso a paso y con cariño."
+            },
+            {
+                titulo: "Tus pequeños detalles 🩷",
+                texto: "Porque hay cosas que quizá parecen pequeñas, pero para mí significan muchísimo cuando vienen de ti."
+            },
+            {
+                titulo: "Porque te admiro 🌺",
+                texto: "Porque tienes cualidades que me encantan y porque me gusta seguir descubriendo nuevas cosas de ti."
+            },
+            {
+                titulo: "Porque puedo pensar en ti 🌙",
+                texto: "Porque incluso en días normales apareces en mis pensamientos y haces que me imagine momentos bonitos a tu lado."
+            },
+            {
+                titulo: "Porque eres mi Ana 👑",
+                texto: "Porque ese apodo guarda un cariño muy nuestro. Decirte mi Ana es una de mis formas favoritas de recordarte cuánto te quiero."
+            },
+            {
+                titulo: "Porque te volvería a elegir ❤️",
+                texto: "Entre todas estas flores, esta es mi promesa: seguir eligiéndote con cariño, valorar lo nuestro y cuidar cada recuerdo que creemos."
+            }
+        ];
+
+        const flores = Array.from(document.querySelectorAll(".flor"));
+        const contador = document.getElementById("contador");
+        const barraProgreso = document.getElementById("barraProgreso");
+        const barraRelleno = document.getElementById("barraRelleno");
+        const modal = document.getElementById("modalRazon");
+        const modalFlor = document.getElementById("modalFlor");
+        const tituloRazon = document.getElementById("tituloRazon");
+        const textoRazon = document.getElementById("textoRazon");
+        const cerrarModal = document.getElementById("cerrarModal");
+        const siguienteFlor = document.getElementById("siguienteFlor");
+        const sorpresaFinal = document.getElementById("sorpresaFinal");
+        const botonFinal = document.getElementById("botonFinal");
+        const mensajeAyuda = document.getElementById("mensajeAyuda");
+
+        const descubiertas = new Set();
+        let indiceActual = null;
+        let ultimaFlor = null;
+
+        const iconosFlores = ["🌹", "🌸", "🌷", "🌺"];
+
+        function actualizarProgreso() {
+            const total = descubiertas.size;
+            contador.textContent = `${total} de ${razones.length}`;
+            barraRelleno.style.width = `${(total / razones.length) * 100}%`;
+            barraProgreso.setAttribute("aria-valuenow", String(total));
+
+            if (total === razones.length) {
+                sorpresaFinal.hidden = false;
+                mensajeAyuda.textContent =
+                    "¡Todas las flores han florecido! Hay algo especial esperándote. 💗";
+            }
+        }
+
+        function abrirRazon(indice) {
+            indiceActual = indice;
+            ultimaFlor = flores[indice];
+
+            descubiertas.add(indice);
+            ultimaFlor.classList.add("descubierta");
+            ultimaFlor.querySelector(".flor-estado").textContent = "Descubierta 💗";
+            ultimaFlor.setAttribute(
+                "aria-label",
+                `Flor ${indice + 1}, descubierta: ${razones[indice].titulo}`
+            );
+
+            modalFlor.textContent = iconosFlores[indice % iconosFlores.length];
+            tituloRazon.textContent = razones[indice].titulo;
+            textoRazon.textContent = razones[indice].texto;
+
+            modal.hidden = false;
+            document.body.classList.add("modal-abierto");
+            actualizarProgreso();
+            cerrarModal.focus();
+        }
+
+        function cerrarVentana() {
+            modal.hidden = true;
+            document.body.classList.remove("modal-abierto");
+
+            if (ultimaFlor) {
+                ultimaFlor.focus();
+            }
+        }
+
+        flores.forEach((flor) => {
+            flor.addEventListener("click", () => {
+                abrirRazon(Number(flor.dataset.index));
+            });
+        });
+
+        cerrarModal.addEventListener("click", cerrarVentana);
+
+        modal.addEventListener("click", (evento) => {
+            if (evento.target === modal) {
+                cerrarVentana();
+            }
+        });
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape" && !modal.hidden) {
+                cerrarVentana();
+            }
+        });
+
+        siguienteFlor.addEventListener("click", () => {
+            const siguienteIndice = flores.findIndex(
+                (flor, indice) => !descubiertas.has(indice)
+            );
+
+            if (siguienteIndice !== -1) {
+                abrirRazon(siguienteIndice);
+            } else {
+                cerrarVentana();
+                sorpresaFinal.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+        });
+
+        botonFinal.addEventListener("click", () => {
+            cerrarVentana();
+
+            flores[0].scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            abrirRazon(0);
+        });
+
+        const estrellas = document.getElementById("estrellas");
+
+        for (let i = 0; i < 36; i++) {
+            const estrella = document.createElement("span");
+            estrella.className = "estrella";
+            estrella.textContent = i % 3 === 0 ? "✦" : "·";
+            estrella.style.left = `${(i * 37 + 11) % 100}%`;
+            estrella.style.top = `${(i * 61 + 7) % 100}%`;
+            estrella.style.animationDelay = `${(i % 7) * 0.4}s`;
+            estrella.style.setProperty("--duracion", `${2 + (i % 4)}s`);
+            estrellas.appendChild(estrella);
+        }
+
+        for (let i = 0; i < 18; i++) {
+            const petalo = document.createElement("span");
+            petalo.className = "petalo-flotante";
+            petalo.textContent = i % 2 === 0 ? "🌸" : "🌷";
+            petalo.style.left = `${(i * 23 + 5) % 100}%`;
+            petalo.style.animationDelay = `${(i % 9) * -1.7}s`;
+            petalo.style.animationDuration = `${10 + (i % 7) * 2}s`;
+            document.body.appendChild(petalo);
+        }
+    </script>
+</body>
+</html>

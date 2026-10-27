@@ -993,3 +993,715 @@ body {
         max-width: 35vw !important;
     }
 }
+
+
+/* ===== NUEVO MENÚ ROMÁNTICO ===== */
+
+.boton-siguiente,
+.boton-volver,
+.boton-volver-corazon,
+.boton-revelar {
+    border: 1px solid rgba(255, 190, 220, 0.6);
+    border-radius: 30px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ff477e, #d4145a);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 45, 120, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.boton-siguiente:hover,
+.boton-volver:hover,
+.boton-volver-corazon:hover,
+.boton-revelar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 45, 120, 0.55);
+}
+
+.boton-siguiente {
+    position: fixed;
+    z-index: 100;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.boton-siguiente:hover {
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.contenido .mensaje-final {
+    bottom: 78px;
+}
+
+.menu-romantico {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px 16px;
+    background:
+        radial-gradient(ellipse at top, rgba(117, 48, 104, 0.4), transparent 60%),
+        radial-gradient(ellipse at center, #302044 0%, #17152e 55%, #070b18 100%);
+    color: #fff0f6;
+}
+
+.menu-romantico.menu-visible {
+    display: flex;
+    animation: aparecerMenu 0.45s ease both;
+}
+
+.menu-contenedor {
+    width: min(100%, 680px);
+    margin: auto;
+    text-align: center;
+}
+
+.menu-etiqueta {
+    color: #ff9fc5;
+    letter-spacing: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.menu-contenedor h1 {
+    margin: 12px 0;
+    color: #ffd4e5;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    text-shadow: 0 0 22px rgba(255, 80, 150, 0.35);
+}
+
+.menu-descripcion {
+    margin: 0 auto 28px;
+    color: #e8c9d9;
+    line-height: 1.6;
+}
+
+.opciones-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.opcion-romantica {
+    display: flex;
+    min-width: 0;
+    min-height: 175px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 12px;
+    border: 1px solid rgba(255, 174, 211, 0.35);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.065);
+    color: #fff0f6;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, background 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.opcion-romantica:hover {
+    transform: translateY(-5px);
+    border-color: #ff8dbb;
+    background: rgba(255, 89, 155, 0.16);
+}
+
+.opcion-icono {
+    font-size: 2.5rem;
+}
+
+.opcion-titulo {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.opcion-descripcion {
+    color: #e7c5d6;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.experiencia-romantica {
+    max-width: 570px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 34px);
+    border: 1px solid rgba(255, 174, 211, 0.35);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    animation: aparecerMenu 0.35s ease both;
+}
+
+.experiencia-romantica[hidden],
+.mensaje-sorpresa[hidden] {
+    display: none !important;
+}
+
+.experiencia-icono {
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 3rem;
+}
+
+.experiencia-romantica h2 {
+    margin-bottom: 18px;
+    color: #ffb9d4;
+    text-align: center;
+}
+
+.experiencia-romantica p {
+    margin: 0 0 16px;
+    color: #fff0f6;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.firma-carta {
+    color: #ffb9d4 !important;
+    font-weight: 700;
+    text-align: right;
+}
+
+.boton-volver {
+    display: block;
+    margin: 22px auto 0;
+}
+
+.boton-volver-corazon {
+    display: block;
+    margin: 24px auto 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.reproductor-musica {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.reproductor-musica audio {
+    display: block;
+    width: 100%;
+    margin: 14px 0;
+}
+
+.reproductor-musica small {
+    display: block;
+    color: #e8c9d9;
+    line-height: 1.6;
+}
+
+.mensaje-sorpresa {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255, 75, 140, 0.12);
+    text-align: center;
+    animation: aparecerMenu 0.5s ease both;
+}
+
+.corazon-sorpresa {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 3.5rem;
+    animation: latidoSorpresa 1.1s ease-in-out infinite;
+}
+
+@keyframes aparecerMenu {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes latidoSorpresa {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@media (max-width: 600px) {
+    .menu-romantico {
+        align-items: flex-start;
+        padding: 28px 14px;
+    }
+
+    .menu-contenedor {
+        margin: auto;
+    }
+
+    .menu-contenedor h1 {
+        font-size: 1.8rem;
+    }
+
+    .opciones-menu {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .opcion-romantica {
+        min-height: 95px;
+        display: grid;
+        grid-template-columns: 55px 1fr;
+        grid-template-rows: auto auto;
+        justify-content: start;
+        text-align: left;
+        padding: 15px;
+        column-gap: 12px;
+    }
+
+    .opcion-icono {
+        grid-row: 1 / 3;
+        font-size: 2.2rem;
+        text-align: center;
+    }
+
+    .opcion-titulo {
+        align-self: end;
+    }
+
+    .opcion-descripcion {
+        align-self: start;
+    }
+
+    .experiencia-romantica {
+        padding: 22px 18px;
+    }
+
+    .boton-siguiente {
+        bottom: 14px;
+    }
+
+    .contenido .mensaje-final {
+        bottom: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-romantico,
+    .experiencia-romantica,
+    .mensaje-sorpresa,
+    .corazon-sorpresa {
+        animation: none !important;
+    }
+
+    .opcion-romantica,
+    .boton-siguiente,
+    .boton-volver,
+    .boton-volver-corazon,
+    .boton-revelar {
+        transition: none !important;
+    }
+}
+
+
+/* ===== CORRECCIÓN DE LA PANTALLA DE ENTRADA ===== */
+
+.pantalla-entrada {
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(139, 45, 113, 0.35), transparent 65%),
+        linear-gradient(145deg, #35152f, #24102b 65%, #170d24);
+    color: #fff0f7;
+}
+
+.pantalla-entrada .entrada-contenido {
+    width: min(90%, 530px);
+    margin: 0 auto;
+    color: #fff0f7;
+}
+
+.pantalla-entrada h1 {
+    color: #ffd2e6;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    text-shadow: 0 0 18px rgba(255, 105, 180, 0.3);
+}
+
+.pantalla-entrada p,
+.pantalla-entrada label {
+    color: #f5d9e9;
+    line-height: 1.6;
+}
+
+.pantalla-entrada .entrada-corazon {
+    color: #ff8fbd;
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    animation: latidoEntrada 1.5s ease-in-out infinite;
+}
+
+.pantalla-entrada input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 16px 0;
+    padding: 16px 18px;
+    border: 1px solid #f4a6d0;
+    border-radius: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.pantalla-entrada input::placeholder {
+    color: #e9c7dc;
+    opacity: 1;
+}
+
+.pantalla-entrada input:focus {
+    border-color: #ff8fc4;
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.16);
+}
+
+.pantalla-entrada #botonEntrar {
+    margin-top: 14px;
+    padding: 15px 25px;
+    border: 1px solid #ffb6d8;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #dc4e9e, #9845bd);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(205, 54, 150, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pantalla-entrada #botonEntrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(236, 78, 171, 0.4);
+}
+
+.pantalla-entrada .error-nombre {
+    color: #ffb8cf;
+    font-weight: 600;
+}
+
+@keyframes latidoEntrada {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+@media (max-width: 600px) {
+    .pantalla-entrada {
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .pantalla-entrada .entrada-contenido {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .pantalla-entrada h1 {
+        font-size: 2rem;
+    }
+
+    .pantalla-entrada input {
+        font-size: 16px;
+    }
+
+    .pantalla-entrada #botonEntrar {
+        max-width: 100%;
+    }
+}
+
+
+/* ===== AJUSTE FINAL: FRASES, CORAZÓN Y BOTÓN ===== */
+
+/* Reservar espacio para las frases y el corazón */
+.contenido {
+    overflow: hidden;
+}
+
+/* Corazón ligeramente más pequeño y centrado */
+.contenido .heart {
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.53);
+    transform-origin: center;
+    z-index: 2;
+}
+
+/* Evitar que las frases queden encima del corazón */
+.contenido .frase {
+    z-index: 3;
+    max-width: 220px;
+    font-size: clamp(13px, 1.25vw, 19px);
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Reubicar las frases del lado izquierdo */
+.contenido .frase1  { left: 3%;  top: 8%; }
+.contenido .frase2  { left: 14%; top: 24%; }
+.contenido .frase3  { left: 2%;  top: 40%; }
+.contenido .frase4  { left: 13%; top: 60%; }
+.contenido .frase5  { left: 3%;  top: 79%; }
+.contenido .frase6  { left: 26%; top: 15%; }
+.contenido .frase7  { left: 26%; top: 49%; }
+.contenido .frase8  { left: 25%; top: 78%; }
+
+/* Reubicar las frases del lado derecho */
+.contenido .frase9  { right: 3%;  left: auto; top: 8%; }
+.contenido .frase10 { right: 3%;  left: auto; top: 25%; }
+.contenido .frase11 { right: 2%;  left: auto; top: 42%; }
+.contenido .frase12 { right: 3%;  left: auto; top: 62%; }
+.contenido .frase13 { right: 3%;  left: auto; top: 80%; }
+.contenido .frase14 { right: 25%; left: auto; top: 15%; }
+.contenido .frase15 { right: 25%; left: auto; top: 76%; }
+
+/* La frase final no debe competir con el botón */
+.contenido .frase16 {
+    left: 50%;
+    right: auto;
+    top: 84%;
+    transform: translateX(-50%);
+    max-width: 250px;
+}
+
+/* Separar el mensaje inferior del botón */
+.contenido .mensaje-final {
+    bottom: 74px;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 14px;
+    z-index: 4;
+}
+
+/* Botón separado del texto inferior */
+.contenido .boton-siguiente {
+    position: fixed;
+    z-index: 20;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ===== AJUSTES PARA CELULARES ===== */
+@media (max-width: 600px) {
+    .contenido .heart {
+        top: 47%;
+        transform: translate(-50%, -50%) rotate(-45deg) scale(0.34);
+    }
+
+    .contenido .frase {
+        max-width: 145px;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .contenido .frase1  { left: 2%; top: 5%; }
+    .contenido .frase2  { left: 2%; top: 19%; }
+    .contenido .frase3  { left: 2%; top: 34%; }
+    .contenido .frase4  { left: 2%; top: 62%; }
+    .contenido .frase5  { left: 2%; top: 76%; }
+    .contenido .frase6  { left: 2%; top: 48%; }
+    .contenido .frase7  { left: 2%; top: 56%; }
+    .contenido .frase8  { left: 2%; top: 85%; }
+
+    .contenido .frase9  { right: 2%; top: 5%; }
+    .contenido .frase10 { right: 2%; top: 19%; }
+    .contenido .frase11 { right: 2%; top: 34%; }
+    .contenido .frase12 { right: 2%; top: 62%; }
+    .contenido .frase13 { right: 2%; top: 76%; }
+    .contenido .frase14 { right: 2%; top: 43%; }
+    .contenido .frase15 { right: 2%; top: 85%; }
+
+    .contenido .frase16 {
+        top: 91%;
+        max-width: 150px;
+        font-size: 10px;
+    }
+
+    .contenido .mensaje-final {
+        bottom: 58px;
+        max-width: 92%;
+        font-size: 11px;
+    }
+
+    .contenido .boton-siguiente {
+        bottom: 8px;
+        padding: 10px 22px;
+    }
+}
+
+
+
+/* ===== CORRECCIÓN FORZADA DE POSICIONES ===== */
+
+.contenido .heart {
+    top: 43% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.40) !important;
+    z-index: 2 !important;
+}
+
+.contenido .frase {
+    position: absolute !important;
+    max-width: 190px !important;
+    width: max-content !important;
+    font-size: clamp(12px, 1.1vw, 17px) !important;
+    line-height: 1.35 !important;
+    z-index: 5 !important;
+}
+
+/* Lado izquierdo */
+.contenido .frase1  { top: 7% !important; left: 3% !important; right: auto !important; }
+.contenido .frase2  { top: 23% !important; left: 14% !important; right: auto !important; }
+.contenido .frase3  { top: 40% !important; left: 2% !important; right: auto !important; }
+.contenido .frase4  { top: 59% !important; left: 13% !important; right: auto !important; }
+.contenido .frase5  { top: 77% !important; left: 3% !important; right: auto !important; }
+.contenido .frase6  { top: 15% !important; left: 28% !important; right: auto !important; }
+.contenido .frase7  { top: 48% !important; left: 26% !important; right: auto !important; }
+.contenido .frase8  { top: 78% !important; left: 26% !important; right: auto !important; }
+
+/* Lado derecho */
+.contenido .frase9  { top: 7% !important; right: 3% !important; left: auto !important; }
+.contenido .frase10 { top: 24% !important; right: 3% !important; left: auto !important; }
+.contenido .frase11 { top: 42% !important; right: 2% !important; left: auto !important; }
+.contenido .frase12 { top: 61% !important; right: 3% !important; left: auto !important; }
+.contenido .frase13 { top: 78% !important; right: 3% !important; left: auto !important; }
+.contenido .frase14 { top: 16% !important; right: 27% !important; left: auto !important; }
+.contenido .frase15 { top: 77% !important; right: 26% !important; left: auto !important; }
+
+/* Frase 16: mantenerla debajo del corazón */
+.contenido .frase16 {
+    top: 89% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: 220px !important;
+    text-align: center !important;
+}
+
+/* Mensaje inferior: dejar espacio para el botón */
+.contenido .mensaje-final {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 75px !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    width: 90% !important;
+    max-width: 500px !important;
+    text-align: center !important;
+    z-index: 6 !important;
+}
+
+.contenido .boton-siguiente {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 12px !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    z-index: 100 !important;
+}
+
+/* Ajustes en pantallas pequeñas */
+@media (max-width: 600px) {
+    .contenido .heart {
+        top: 45% !important;
+        transform: translate(-50%, -50%) rotate(-45deg) scale(0.28) !important;
+    }
+
+    .contenido .frase {
+        max-width: 125px !important;
+        font-size: 10px !important;
+    }
+
+    .contenido .mensaje-final {
+        bottom: 58px !important;
+        font-size: 11px !important;
+    }
+
+    .contenido .boton-siguiente {
+        bottom: 8px !important;
+    }
+}
+
+
+/* ===== CORRECCIÓN DEFINITIVA DEL CORAZÓN Y BOTÓN ===== */
+
+/* Corazón: recuperar un tamaño grande y mantenerlo centrado */
+.contenido .heart {
+    position: absolute !important;
+    top: 42% !important;
+    left: 50% !important;
+    width: 260px !important;
+    height: 260px !important;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.78) !important;
+    transform-origin: center center !important;
+    z-index: 2 !important;
+}
+
+/* Mantener el texto dentro del corazón */
+.contenido .heart p {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 230px !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+    text-align: center !important;
+    font-size: clamp(20px, 2.4vw, 34px) !important;
+    line-height: 1.3 !important;
+    z-index: 4 !important;
+}
+
+/* Frases por encima del fondo, sin cubrir el corazón */
+.contenido .frase {
+    z-index: 3 !important;
+}
+
+/* El botón debe estar en la parte superior */
+.contenido .boton-siguiente {
+    position: fixed !important;
+    top: 20px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 999 !important;
+}
+
+/* Quitar el mensaje inferior que se encimaba con las frases */
+.contenido .mensaje-final {
+    display: none !important;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 600px) {
+    .contenido .heart {
+        top: 46% !important;
+        transform: translate(-50%, -50%) rotate(-45deg) scale(0.43) !important;
+    }
+
+    .contenido .heart p {
+        width: 230px !important;
+        font-size: 25px !important;
+    }
+
+    .contenido .boton-siguiente {
+        top: 12px !important;
+        bottom: auto !important;
+    }
+}
+

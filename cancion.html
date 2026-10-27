@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b25">
+  <title>Nuestra colección musical 💗</title>
+  <link rel="stylesheet" href="./cancion.css">
+</head>
+
+<body>
+  <div class="cielo" aria-hidden="true">
+    <div class="luna"></div>
+    <span class="estrella e1">✦</span>
+    <span class="estrella e2">✧</span>
+    <span class="estrella e3">✦</span>
+    <span class="estrella e4">✧</span>
+    <span class="estrella e5">✦</span>
+    <span class="estrella e6">✧</span>
+    <span class="estrella e7">✦</span>
+    <span class="estrella e8">✧</span>
+    <span class="estrella e9">✦</span>
+    <span class="estrella e10">✧</span>
+    <div class="montanas"></div>
+  </div>
+
+  <main class="pagina">
+    <header class="encabezado">
+      <p class="sobrelinea">Una pequeña parte de mi corazón</p>
+      <h1>Para mi Ana <span>♡</span></h1>
+      <p class="subtitulo">
+        Hay canciones que me recuerdan a ti,
+        porque hasta la música se siente más bonita cuando pienso en nosotros.
+      </p>
+    </header>
+
+    <section class="coleccion">
+      <h2>Nuestra pequeña colección <span>🎶</span></h2>
+      <p class="instruccion">
+        Elige un vinilo y escucha una canción especial para nosotros.
+      </p>
+
+      <div class="discos">
+        <button
+          class="tarjeta-disco seleccionado"
+          type="button"
+          data-track="3fJHbMUnzceimOnNjp63fF"
+          data-titulo="Nuestra canción 💗"
+          data-descripcion="Una melodía para recordar lo bonito que es tenerte en mi vida."
+          aria-pressed="true">
+
+          <span class="vinilo rosa">
+            <span class="surcos"></span>
+            <span class="centro-disco">
+              <span>♡</span>
+            </span>
+          </span>
+          <span class="nombre-disco">Cancion que quiero que escuches</span>
+          <span class="detalle-disco">Para mi persona favorita</span>
+        </button>
+
+        <button
+          class="tarjeta-disco"
+          type="button"
+          data-track="6q8onrzcka32nGVrnWYGBQ"
+          data-titulo="Bajo las estrellas ✨"
+          data-descripcion="Para esas noches en las que quisiera estar a tu lado, mirando el cielo contigo."
+          aria-pressed="false">
+
+          <span class="vinilo morado">
+            <span class="surcos"></span>
+            <span class="centro-disco">
+              <span>✦</span>
+            </span>
+          </span>
+          <span class="nombre-disco">Cancion que te gusta </span>
+          <span class="detalle-disco">Tú y yo, sin prisa</span>
+        </button>
+
+        <button
+          class="tarjeta-disco"
+          type="button"
+          data-track="5TMLavqGRKNxgzMBrVpC9R"
+          data-titulo="Siempre tú ❤️"
+          data-descripcion="Porque entre tantas canciones, personas y momentos, siempre hay algo que me lleva a ti."
+          aria-pressed="false">
+
+          <span class="vinilo azul">
+            <span class="surcos"></span>
+            <span class="centro-disco">
+              <span>♥</span>
+            </span>
+          </span>
+          <span class="nombre-disco">Cancion que me recuerda a ti</span>
+          <span class="detalle-disco">Mi lugar favorito</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="reproductor">
+      <div class="etiqueta-musica">♫ SONANDO EN NUESTRO UNIVERSO ♫</div>
+      <h2 id="tituloCancion">Nuestra canción 💗</h2>
+      <p id="descripcionCancion">
+        Una melodía para recordar lo bonito que es tenerte en mi vida.
+      </p>
+
+      <div class="spotify-marco">
+        <iframe
+          id="spotifyPlayer"
+          src="https://open.spotify.com/embed/track/3fJHbMUnzceimOnNjp63fF?theme=0"
+          title="Reproductor de Spotify"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <p class="nota-spotify">
+        Dale play y deja que la música haga lo suyo. 🎧
+      </p>
+    </section>
+
+    <section class="dedicatoria">
+      <span class="corazon">💗</span>
+      <p>
+        Mi Ana, si pudiera convertir todo lo que siento por ti en canciones,
+        tendría una colección infinita. Cada melodía sería una forma diferente
+        de decirte cuánto te quiero.
+      </p>
+      <p class="frase-final">
+        Tú haces más bonita hasta la canción más sencilla. 🌙
+      </p>
+      <span class="decoracion">♡ ✧ ♡ ✧ ♡</span>
+    </section>
+
+    <a class="boton-regresar" href="./index.html#menu">
+      <span>♡</span> Volver a nuestra sorpresa
+    </a>
+
+    <footer>
+      Hecho con amor para mi Ana ♡
+    </footer>
+  </main>
+
+  <script>
+    const discos = document.querySelectorAll(".tarjeta-disco");
+    const reproductor = document.getElementById("spotifyPlayer");
+    const titulo = document.getElementById("tituloCancion");
+    const descripcion = document.getElementById("descripcionCancion");
+
+    discos.forEach((disco) => {
+      disco.addEventListener("click", () => {
+        const id = disco.dataset.track;
+
+        discos.forEach((otroDisco) => {
+          otroDisco.classList.remove("seleccionado");
+          otroDisco.setAttribute("aria-pressed", "false");
+        });
+
+        disco.classList.add("seleccionado");
+        disco.setAttribute("aria-pressed", "true");
+
+        titulo.textContent = disco.dataset.titulo;
+        descripcion.textContent = disco.dataset.descripcion;
+
+        const nuevaDireccion =
+          "https://open.spotify.com/embed/track/" + id + "?theme=0";
+
+        if (reproductor.src !== nuevaDireccion) {
+          reproductor.src = nuevaDireccion;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
