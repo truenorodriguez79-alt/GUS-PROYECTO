@@ -299,8 +299,6 @@ document.addEventListener("keydown", (event) => {
 function actualizarTemporizadores() {
     const ahora = Date.now();
     const diferencia = fechaDesbloqueo - ahora;
-    const bloqueado = diferencia > 0;
-
     const tiempoRestante = Math.max(0, diferencia);
 
     const dias = Math.floor(tiempoRestante / 86400000);
@@ -310,26 +308,31 @@ function actualizarTemporizadores() {
 
     sorpresas.forEach((sorpresa) => {
         const tarjeta = document.getElementById(sorpresa.tarjeta);
+        const esCumple = sorpresa.tarjeta === "tarjetaCumple";
 
-        const valores = {
-            [sorpresa.dias]: dias,
-            [sorpresa.horas]: horas,
-            [sorpresa.minutos]: minutos,
-            [sorpresa.segundos]: segundos
-        };
+        // Cumpleaños siempre disponible; dibujos conserva su fecha.
+        const bloqueado = !esCumple && diferencia > 0;
 
-        Object.entries(valores).forEach(([id, valor]) => {
-            const elemento = document.getElementById(id);
+        // Actualizar números solamente en la tarjeta de dibujos.
+        if (!esCumple) {
+            const valores = {
+                [sorpresa.dias]: dias,
+                [sorpresa.horas]: horas,
+                [sorpresa.minutos]: minutos,
+                [sorpresa.segundos]: segundos
+            };
 
-            if (elemento) {
-                elemento.textContent = String(valor).padStart(2, "0");
-            }
-        });
+            Object.entries(valores).forEach(([id, valor]) => {
+                const elemento = document.getElementById(id);
+                if (elemento) {
+                    elemento.textContent = String(valor).padStart(2, "0");
+                }
+            });
+        }
 
         if (tarjeta) {
             tarjeta.classList.toggle("bloqueado", bloqueado);
             tarjeta.classList.toggle("desbloqueado", !bloqueado);
-
             tarjeta.setAttribute("aria-disabled", String(bloqueado));
 
             const texto = tarjeta.querySelector(".contador-texto");
@@ -354,15 +357,16 @@ function actualizarTemporizadores() {
 }
 
 // ==========================================
-// CLIC EN LOS CONTADORES Y TARJETAS
+// CLIC EN LAS TARJETAS
 // ==========================================
 
 sorpresas.forEach((sorpresa) => {
     const tarjeta = document.getElementById(sorpresa.tarjeta);
     const contador = document.getElementById(sorpresa.contador);
+    const esCumple = sorpresa.tarjeta === "tarjetaCumple";
 
-    // Clic directo sobre el contador
-    if (contador) {
+    // El contador de dibujos muestra la imagen de trabajo.
+    if (contador && !esCumple) {
         contador.addEventListener("click", (event) => {
             if (Date.now() < fechaDesbloqueo) {
                 abrirImagenTrabajo(event);
@@ -370,10 +374,10 @@ sorpresas.forEach((sorpresa) => {
         });
     }
 
-    // Clic sobre el resto de la tarjeta
     if (tarjeta) {
         tarjeta.addEventListener("click", (event) => {
-            if (Date.now() < fechaDesbloqueo) {
+            // Solo dibujos permanece bloqueado.
+            if (!esCumple && Date.now() < fechaDesbloqueo) {
                 event.preventDefault();
                 return;
             }
@@ -384,7 +388,7 @@ sorpresas.forEach((sorpresa) => {
 });
 
 // ==========================================
-// INICIAR Y ACTUALIZAR CADA SEGUNDO
+// INICIAR TEMPORIZADORES
 // ==========================================
 
 actualizarTemporizadores();
