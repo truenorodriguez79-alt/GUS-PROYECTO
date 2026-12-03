@@ -1,4 +1,3 @@
-
 const pantallaEntrada = document.getElementById("pantallaEntrada");
 const nombrePersona = document.getElementById("nombrePersona");
 const botonEntrar = document.getElementById("botonEntrar");
@@ -30,7 +29,10 @@ function normalizarNombre(valor) {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-// Mostrar la pantalla del corazón
+// ==========================================
+// MOSTRAR EL CORAZÓN
+// ==========================================
+
 function mostrarCorazon() {
     if (pantallaEntrada) {
         pantallaEntrada.classList.add("oculta");
@@ -46,14 +48,19 @@ function mostrarCorazon() {
     }
 }
 
-// Mostrar el menú principal
+// ==========================================
+// MOSTRAR EL MENÚ PRINCIPAL
+// ==========================================
+
 function mostrarMenuPrincipal() {
     if (!menuRomantico) return;
 
+    if (pantallaEntrada) {
+        pantallaEntrada.classList.add("oculta");
+    }
+
     Object.values(secciones).forEach((seccion) => {
-        if (seccion) {
-            seccion.hidden = true;
-        }
+        if (seccion) seccion.hidden = true;
     });
 
     if (opcionesMenu) {
@@ -69,21 +76,26 @@ function mostrarMenuPrincipal() {
     menuRomantico.scrollTop = 0;
 }
 
-// ENTRADA: validar nombre
+// ==========================================
+// VALIDAR NOMBRE
+// ==========================================
+
 if (botonEntrar) {
     botonEntrar.addEventListener("click", () => {
         const nombre = normalizarNombre(nombrePersona.value);
 
         if (!permitidos.includes(nombre)) {
-            errorNombre.textContent = nombre
-                ? "Esta sorpresa está hecha especialmente para mi Ana 💗"
-                : "Escribe tu nombre para continuar ♡";
+            if (errorNombre) {
+                errorNombre.textContent = nombre
+                    ? "Esta sorpresa está hecha especialmente para mi Ana 💗"
+                    : "Escribe tu nombre para continuar ♡";
+            }
 
-            nombrePersona.focus();
+            if (nombrePersona) nombrePersona.focus();
             return;
         }
 
-        errorNombre.textContent = "";
+        if (errorNombre) errorNombre.textContent = "";
         mostrarCorazon();
     });
 }
@@ -96,24 +108,24 @@ if (nombrePersona) {
     });
 }
 
+// ==========================================
 // PASAR DEL CORAZÓN AL MENÚ
+// ==========================================
+
 if (botonSiguiente) {
-    botonSiguiente.addEventListener("click", () => {
-        mostrarMenuPrincipal();
-    });
+    botonSiguiente.addEventListener("click", mostrarMenuPrincipal);
 }
 
-// ABRIR UNA EXPERIENCIA DENTRO DEL MENÚ PRINCIPAL
+// ==========================================
+// ABRIR EXPERIENCIAS INTERNAS
+// ==========================================
+
 function abrirExperiencia(nombre) {
     Object.values(secciones).forEach((seccion) => {
-        if (seccion) {
-            seccion.hidden = true;
-        }
+        if (seccion) seccion.hidden = true;
     });
 
-    if (opcionesMenu) {
-        opcionesMenu.hidden = true;
-    }
+    if (opcionesMenu) opcionesMenu.hidden = true;
 
     if (secciones[nombre]) {
         secciones[nombre].hidden = false;
@@ -136,30 +148,34 @@ if (opcionesMenu) {
     });
 }
 
-// VOLVER AL MENÚ DESDE UNA EXPERIENCIA INTERNA
+// ==========================================
+// VOLVER AL MENÚ DESDE EXPERIENCIAS
+// ==========================================
+
 document.querySelectorAll("[data-volver]").forEach((boton) => {
     boton.addEventListener("click", () => {
-        if (audioRomantico) {
-            audioRomantico.pause();
-        }
-
+        if (audioRomantico) audioRomantico.pause();
         mostrarMenuPrincipal();
     });
 });
 
+// ==========================================
 // VOLVER DEL MENÚ AL CORAZÓN
+// ==========================================
+
 if (botonVolverCorazon) {
     botonVolverCorazon.addEventListener("click", () => {
-        if (audioRomantico) {
-            audioRomantico.pause();
-        }
+        if (audioRomantico) audioRomantico.pause();
 
         menuRomantico.classList.remove("menu-visible");
         menuRomantico.setAttribute("aria-hidden", "true");
     });
 }
 
-// REVELAR LA SORPRESA
+// ==========================================
+// REVELAR SORPRESA
+// ==========================================
+
 if (botonRevelar && mensajeSorpresa) {
     botonRevelar.addEventListener("click", () => {
         mensajeSorpresa.hidden = false;
@@ -167,13 +183,19 @@ if (botonRevelar && mensajeSorpresa) {
     });
 }
 
-// CONFIGURAR LA CANCIÓN DEL MENÚ INTERNO
+// ==========================================
+// CONFIGURAR CANCIÓN
+// ==========================================
+
 if (audioRomantico) {
     audioRomantico.src = "musica/cancion.mp3";
     audioRomantico.load();
 }
 
-// REGRESAR DIRECTAMENTE AL MENÚ DESDE OTRA PÁGINA
+// ==========================================
+// REGRESAR AL MENÚ DESDE OTRAS PÁGINAS
+// ==========================================
+
 function abrirMenuDesdeEnlace() {
     if (window.location.hash === "#menu") {
         mostrarMenuPrincipal();
@@ -181,5 +203,189 @@ function abrirMenuDesdeEnlace() {
 }
 
 abrirMenuDesdeEnlace();
-
 window.addEventListener("hashchange", abrirMenuDesdeEnlace);
+
+// ==========================================
+// TEMPORIZADORES DE DIBUJOS Y CUMPLEAÑOS
+// ==========================================
+
+// Ambos se desbloquean el 16 de diciembre de 2026.
+const fechaDesbloqueo = new Date(2026, 11, 16, 0, 0, 0).getTime();
+
+const sorpresas = [
+    {
+        tarjeta: "tarjetaDibujos",
+        contador: "contadorDibujos",
+        dias: "dibDias",
+        horas: "dibHoras",
+        minutos: "dibMinutos",
+        segundos: "dibSegundos",
+        destino: "./dibujos.html"
+    },
+    {
+        tarjeta: "tarjetaCumple",
+        contador: "contadorCumple",
+        dias: "cumDias",
+        horas: "cumHoras",
+        minutos: "cumMinutos",
+        segundos: "cumSegundos",
+        destino: "./cumple.html"
+    }
+];
+
+// ==========================================
+// IMAGEN "ESTAMOS TRABAJANDO"
+// ==========================================
+
+const visorTrabajo = document.getElementById("visorTrabajo");
+const cerrarTrabajo = document.getElementById("cerrarTrabajo");
+
+function abrirImagenTrabajo(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    if (!visorTrabajo) return;
+
+    visorTrabajo.hidden = false;
+    document.body.classList.add("visor-trabajo-abierto");
+
+    if (cerrarTrabajo) {
+        cerrarTrabajo.focus();
+    }
+}
+
+function cerrarImagenTrabajo() {
+    if (!visorTrabajo) return;
+
+    visorTrabajo.hidden = true;
+    document.body.classList.remove("visor-trabajo-abierto");
+}
+
+// Cerrar con el botón X
+if (cerrarTrabajo) {
+    cerrarTrabajo.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        cerrarImagenTrabajo();
+    });
+}
+
+// Cerrar al pulsar el fondo oscuro
+if (visorTrabajo) {
+    visorTrabajo.addEventListener("click", (event) => {
+        if (event.target === visorTrabajo) {
+            cerrarImagenTrabajo();
+        }
+    });
+}
+
+// Cerrar con Escape
+document.addEventListener("keydown", (event) => {
+    if (
+        event.key === "Escape" &&
+        visorTrabajo &&
+        !visorTrabajo.hidden
+    ) {
+        cerrarImagenTrabajo();
+    }
+});
+
+// ==========================================
+// ACTUALIZAR LOS CONTADORES
+// ==========================================
+
+function actualizarTemporizadores() {
+    const ahora = Date.now();
+    const diferencia = fechaDesbloqueo - ahora;
+    const bloqueado = diferencia > 0;
+
+    const tiempoRestante = Math.max(0, diferencia);
+
+    const dias = Math.floor(tiempoRestante / 86400000);
+    const horas = Math.floor((tiempoRestante % 86400000) / 3600000);
+    const minutos = Math.floor((tiempoRestante % 3600000) / 60000);
+    const segundos = Math.floor((tiempoRestante % 60000) / 1000);
+
+    sorpresas.forEach((sorpresa) => {
+        const tarjeta = document.getElementById(sorpresa.tarjeta);
+
+        const valores = {
+            [sorpresa.dias]: dias,
+            [sorpresa.horas]: horas,
+            [sorpresa.minutos]: minutos,
+            [sorpresa.segundos]: segundos
+        };
+
+        Object.entries(valores).forEach(([id, valor]) => {
+            const elemento = document.getElementById(id);
+
+            if (elemento) {
+                elemento.textContent = String(valor).padStart(2, "0");
+            }
+        });
+
+        if (tarjeta) {
+            tarjeta.classList.toggle("bloqueado", bloqueado);
+            tarjeta.classList.toggle("desbloqueado", !bloqueado);
+
+            tarjeta.setAttribute("aria-disabled", String(bloqueado));
+
+            const texto = tarjeta.querySelector(".contador-texto");
+            const candado = tarjeta.querySelector(".candado");
+            const ayuda = tarjeta.querySelector(".temporizador-ayuda");
+
+            if (texto) {
+                texto.textContent = bloqueado
+                    ? "Disponible el 16 de diciembre"
+                    : "¡Abrir sorpresa!";
+            }
+
+            if (candado) {
+                candado.textContent = bloqueado ? "🔒" : "🔓";
+            }
+
+            if (ayuda && !bloqueado) {
+                ayuda.textContent = "¡Ya puedes descubrir tu sorpresa! 💗";
+            }
+        }
+    });
+}
+
+// ==========================================
+// CLIC EN LOS CONTADORES Y TARJETAS
+// ==========================================
+
+sorpresas.forEach((sorpresa) => {
+    const tarjeta = document.getElementById(sorpresa.tarjeta);
+    const contador = document.getElementById(sorpresa.contador);
+
+    // Clic directo sobre el contador
+    if (contador) {
+        contador.addEventListener("click", (event) => {
+            if (Date.now() < fechaDesbloqueo) {
+                abrirImagenTrabajo(event);
+            }
+        });
+    }
+
+    // Clic sobre el resto de la tarjeta
+    if (tarjeta) {
+        tarjeta.addEventListener("click", (event) => {
+            if (Date.now() < fechaDesbloqueo) {
+                event.preventDefault();
+                return;
+            }
+
+            window.location.href = sorpresa.destino;
+        });
+    }
+});
+
+// ==========================================
+// INICIAR Y ACTUALIZAR CADA SEGUNDO
+// ==========================================
+
+actualizarTemporizadores();
+setInterval(actualizarTemporizadores, 1000);

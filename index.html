@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,7 +7,127 @@
     <meta name="description" content="Una sorpresa romántica para mi Ana.">
     <title>Para mi Ana 💗</title>
     <link rel="stylesheet" href="./style.css">
+
+    <style>
+        /* Permitir pulsar el contador aunque la tarjeta esté bloqueada */
+        #tarjetaDibujos.bloqueado,
+        #tarjetaCumple.bloqueado,
+        #tarjetaDibujos.bloqueado *,
+        #tarjetaCumple.bloqueado * {
+            pointer-events: auto !important;
+        }
+
+        #contadorDibujos,
+        #contadorCumple {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto !important;
+            cursor: pointer;
+        }
+
+        /* TEMPORIZADORES */
+        .temporizador-ayuda {
+            display: block;
+            margin: 12px 0 5px;
+            color: #f3c9ef;
+            font-size: .76rem;
+            text-align: center;
+        }
+
+        .temporizador-tarjeta {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+            width: 100%;
+            margin: 7px 0 8px;
+            padding: 9px 5px;
+            border: 1px solid #e9a9e8a8;
+            border-radius: 13px;
+            background: #21152dcc;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .temporizador-tarjeta:hover,
+        .temporizador-tarjeta:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px #e98be777;
+            outline: none;
+        }
+
+        .temporizador-tarjeta .unidad strong {
+            display: block;
+            color: #ffe0fa;
+            font-size: clamp(1rem, 3.5vw, 1.35rem);
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .temporizador-tarjeta .unidad small {
+            display: block;
+            margin-top: 3px;
+            color: #e9c9ed;
+            font-size: .58rem;
+            letter-spacing: .04em;
+        }
+
+        /* IMAGEN ESTAMOS TRABAJANDO */
+        .visor-trabajo {
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(8, 5, 17, .94);
+        }
+
+        .visor-trabajo[hidden] {
+            display: none !important;
+        }
+
+        .visor-trabajo img {
+            display: block;
+            max-width: min(1100px, 96vw);
+            max-height: 88vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border: 2px solid #e9b5ed;
+            border-radius: 12px;
+            box-shadow: 0 0 32px #d56bd477;
+        }
+
+        .cerrar-trabajo {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid white;
+            border-radius: 50%;
+            color: white;
+            background: #783a91;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 380px) {
+            .temporizador-tarjeta {
+                gap: 2px;
+                padding: 7px 3px;
+            }
+
+            .temporizador-tarjeta .unidad small {
+                font-size: .52rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- PANTALLA DE ENTRADA -->
@@ -49,8 +168,6 @@
 
     <!-- PANTALLA DEL CORAZÓN -->
     <main class="contenido" id="contenido">
-
-        <!-- FRASES -->
         <div class="frase frase1">Eres mi lugar favorito en el mundo 💗</div>
         <div class="frase frase2">Mi casualidad más bonita ✨</div>
         <div class="frase frase3">Contigo todo es más especial ❤️</div>
@@ -68,26 +185,18 @@
         <div class="frase frase15">Quiero seguir compartiendo la vida contigo 🌹</div>
         <div class="frase frase16">Te amo, mi Ana ❤️</div>
 
-        <!-- CORAZÓN CENTRAL -->
         <div class="heart">
             <p>Te amo, mi Ana ❤️</p>
         </div>
 
-        <!-- BOTÓN SIGUIENTE -->
         <button type="button" id="botonSiguiente" class="boton-siguiente">
             Siguiente ✨
         </button>
-
     </main>
 
     <!-- MENÚ DE EXPERIENCIAS -->
-    <section
-        id="menuRomantico"
-        class="menu-romantico"
-        aria-hidden="true"
-    >
+    <section id="menuRomantico" class="menu-romantico" aria-hidden="true">
         <div class="menu-contenedor">
-
             <p class="menu-etiqueta">HECHO CON AMOR 💗</p>
             <h1>Una sorpresa para mi Ana</h1>
             <p class="menu-descripcion">
@@ -96,58 +205,145 @@
 
             <div id="opcionesMenu" class="opciones-menu">
 
-                <!-- ABRE carta.html -->
-                <button
-                    type="button"
-                    class="opcion-romantica"
-                    onclick="window.location.href='./carta.html'"
-                >
+                <!-- 1. CARTA -->
+                <button type="button" class="opcion-romantica"
+                    onclick="window.location.href='./carta.html'">
                     <span class="opcion-icono">💌</span>
                     <span class="opcion-titulo">Carta interactiva</span>
-                    <span class="opcion-descripcion">
-                        Unas palabras para ti
-                    </span>
+                    <span class="opcion-descripcion">Unas palabras para ti</span>
                 </button>
 
-                <!-- ABRE cancion.html -->
-                <button
-                    type="button"
-                    class="opcion-romantica"
-                    onclick="window.location.href='./cancion.html'"
-                >
+                <!-- 2. CANCIÓN -->
+                <button type="button" class="opcion-romantica"
+                    onclick="window.location.href='./cancion.html'">
                     <span class="opcion-icono">🎶</span>
                     <span class="opcion-titulo">Canción romántica</span>
+                    <span class="opcion-descripcion">Una canción para nosotros</span>
+                </button>
+
+                <!-- 3. JARDÍN -->
+                <button type="button" class="opcion-romantica"
+                    onclick="window.location.href='./jardin.html'">
+                    <span class="opcion-icono">🌹</span>
+                    <span class="opcion-titulo">Jardín Mágico</span>
+                    <span class="opcion-descripcion">Descubre las flores de nuestro amor 🌸</span>
+                </button>
+
+                <!-- 4. DIBUJOS -->
+                <button
+                    type="button"
+                    id="tarjetaDibujos"
+                    class="opcion-romantica opcion-cumple bloqueado"
+                    aria-disabled="true"
+                >
+                    <span class="opcion-icono">🎨</span>
+                    <span class="opcion-titulo">Mis Dibujos</span>
                     <span class="opcion-descripcion">
-                        Una canción para nosotros
+                        Pequeñas obras hechas pensando en ti
+                    </span>
+
+                    <span class="temporizador-ayuda">
+                        Disponible el 16 de diciembre de 2026
+                    </span>
+
+                    <span class="temporizador-tarjeta" id="contadorDibujos">
+                        <span class="unidad">
+                            <strong id="dibDias">00</strong>
+                            <small>DÍAS</small>
+                        </span>
+                        <span class="unidad">
+                            <strong id="dibHoras">00</strong>
+                            <small>HORAS</small>
+                        </span>
+                        <span class="unidad">
+                            <strong id="dibMinutos">00</strong>
+                            <small>MIN</small>
+                        </span>
+                        <span class="unidad">
+                            <strong id="dibSegundos">00</strong>
+                            <small>SEG</small>
+                        </span>
+                    </span>
+
+                    <span class="estado-desbloqueo">
+                        <span class="candado">🔒</span>
+                        <span class="contador-texto">Disponible el 16 de diciembre</span>
                     </span>
                 </button>
 
-                <!-- ABRE jardin.html -->
+                <!-- 5. SORPRESA DE CUMPLEAÑOS -->
                 <button
                     type="button"
-                    class="opcion-romantica"
-                    onclick="window.location.href='./jardin.html'"
+                    id="tarjetaCumple"
+                    class="opcion-romantica opcion-cumple bloqueado"
+                    aria-disabled="true"
                 >
-                    <span class="opcion-icono">🌹</span>
-                    <span class="opcion-titulo">Jardín Mágico</span>
+                    <span class="opcion-icono">🎁</span>
+                    <span class="opcion-titulo">Sorpresa de Cumpleaños</span>
                     <span class="opcion-descripcion">
-                        Descubre las flores de nuestro amor 🌸
+                        Un regalo preparado especialmente para ti
+                    </span>
+
+                    <span class="temporizador-ayuda">
+                        Disponible el 16 de diciembre de 2026
+                    </span>
+
+                    <span class="temporizador-tarjeta" id="contadorCumple">
+                        <span class="unidad">
+                            <strong id="cumDias">00</strong>
+                            <small>DÍAS</small>
+                        </span>
+                        <span class="unidad">
+                            <strong id="cumHoras">00</strong>
+                            <small>HORAS</small>
+                        </span>
+                        <span class="unidad">
+                            <strong id="cumMinutos">00</strong>
+                            <small>MIN</small>
+                        </span>
+                        <span class="unidad">
+                            <strong id="cumSegundos">00</strong>
+                            <small>SEG</small>
+                        </span>
+                    </span>
+
+                    <span class="estado-desbloqueo">
+                        <span class="candado">🔒</span>
+                        <span class="contador-texto">Disponible el 16 de diciembre</span>
                     </span>
                 </button>
 
             </div>
 
-            <!-- VOLVER AL CORAZÓN -->
-            <button
-                type="button"
+            <button type="button"
                 id="botonVolverCorazon"
-                class="boton-volver-corazon"
-            >
+                class="boton-volver-corazon">
                 Volver al corazón ❤️
             </button>
-
         </div>
     </section>
+
+    <!-- VISOR DE LA IMAGEN ESTAMOS TRABAJANDO -->
+    <div
+        class="visor-trabajo"
+        id="visorTrabajo"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-label="Estamos trabajando"
+    >
+        <button
+            type="button"
+            class="cerrar-trabajo"
+            id="cerrarTrabajo"
+            aria-label="Cerrar imagen"
+        >×</button>
+
+        <img
+            src="IMG/MAOMAO.jpg"
+            alt="Estamos trabajando: ilustración de dos personajes en una obra"
+        >
+    </div>
 
     <!-- SCRIPT PRINCIPAL -->
     <script src="./script.js"></script>

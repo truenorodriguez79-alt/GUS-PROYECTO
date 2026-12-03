@@ -1705,3 +1705,212 @@ body {
     }
 }
 
+
+/* ==========================================
+   NUEVOS APARTADOS: DIBUJOS Y CUMPLEAÑOS
+========================================== */
+
+/* Mantener las cinco tarjetas */
+.opciones-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Estado de las tarjetas nuevas */
+.opcion-cumple {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Tarjetas bloqueadas */
+.opcion-cumple.bloqueado {
+    border-color: rgba(211, 151, 207, 0.35);
+    background: rgba(90, 54, 105, 0.20);
+    cursor: not-allowed;
+    opacity: 0.82;
+}
+
+.opcion-cumple.bloqueado:hover {
+    transform: none;
+    background: rgba(90, 54, 105, 0.20);
+    border-color: rgba(211, 151, 207, 0.35);
+}
+
+/* Tarjetas desbloqueadas */
+.opcion-cumple.desbloqueado {
+    border-color: #ff9dce;
+    background: linear-gradient(
+        145deg,
+        rgba(185, 81, 151, 0.25),
+        rgba(110, 65, 160, 0.25)
+    );
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(255, 125, 190, 0.18);
+}
+
+.opcion-cumple.desbloqueado:hover {
+    transform: translateY(-6px);
+    border-color: #ffd0e9;
+    box-shadow: 0 0 30px rgba(255, 125, 190, 0.4);
+}
+
+/* Contador y estado */
+.estado-desbloqueo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 7px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.20);
+}
+
+.candado {
+    font-size: 1.35rem;
+}
+
+.contador-texto {
+    color: #ffc7e2;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.opcion-cumple.desbloqueado .contador-texto {
+    color: #ffe0f0;
+    text-shadow: 0 0 10px #ff70b7;
+}
+
+/* Animación de las tarjetas desbloqueadas */
+@keyframes brilloCumple {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 125, 190, 0.15);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 125, 190, 0.35);
+    }
+}
+
+.opcion-cumple.desbloqueado {
+    animation: brilloCumple 3s ease-in-out infinite;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .opciones-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .opcion-cumple {
+        min-height: 120px;
+    }
+
+    .opcion-cumple .estado-desbloqueo {
+        grid-column: 2;
+        align-items: flex-start;
+        margin-top: 3px;
+        padding: 6px;
+    }
+
+    .opcion-cumple .candado {
+        font-size: 1.1rem;
+    }
+
+    .opcion-cumple .contador-texto {
+        font-size: 0.70rem;
+    }
+}
+
+/* Respetar preferencias de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .opcion-cumple.desbloqueado {
+        animation: none;
+    }
+}
+.boton-regreso {
+    margin-top: 35px;
+    padding: 13px 25px;
+    border: 1px solid #ffd0ec;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg, #b94d9f, #7939a0);
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 18px #e77bc966;
+    transition: .3s;
+}
+
+.boton-regreso:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 28px #f78bc9;
+}
+
+/* ==========================================
+   VISOR DE IMAGEN: ESTAMOS TRABAJANDO
+========================================== */
+
+.visor-trabajo[hidden] {
+    display: none !important;
+}
+
+.visor-trabajo {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(5, 4, 15, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.visor-trabajo img {
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.35);
+    animation: aparecerImagenTrabajo 0.35s ease;
+}
+
+.cerrar-trabajo {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid #ffc1df;
+    border-radius: 50%;
+    background: #8d286d;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.cerrar-trabajo:hover {
+    background: #d83d91;
+    transform: scale(1.08);
+}
+
+body.visor-trabajo-abierto {
+    overflow: hidden;
+}
+
+@keyframes aparecerImagenTrabajo {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

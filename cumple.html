@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17152e">
+  <meta name="description" content="Una sorpresa especial para mi Corazón de Melón.">
+  <title>Para mi Corazón de Melón 💗</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #57316f, transparent 55%),
+        linear-gradient(145deg, #160d2b, #301642, #170d2b);
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* FONDO */
+
+    .estrellas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #ffc5e5 99%, transparent),
+        radial-gradient(2px 2px at 40% 80%, white 99%, transparent),
+        radial-gradient(2px 2px at 85% 70%, #ffc5e5 99%, transparent);
+      background-size: 180px 180px;
+      opacity: .7;
+      animation: estrellas 8s linear infinite;
+    }
+
+    @keyframes estrellas {
+      from { transform: translateY(0); }
+      to { transform: translateY(-30px); }
+    }
+
+    /* CONTENEDOR GENERAL */
+
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    .titulo {
+      color: #ffd3eb;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px #ff8acb;
+    }
+
+    .subtitulo {
+      color: #e8c8f4;
+      margin-bottom: 65px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* CAJA PRINCIPAL */
+
+    .regalo-principal {
+      position: relative;
+      width: 190px;
+      height: 165px;
+      cursor: pointer;
+      margin: 0 auto 35px;
+      transition: transform .3s;
+      animation: flotar 3s ease-in-out infinite;
+      outline: none;
+    }
+
+    .regalo-principal:hover {
+      transform: scale(1.08);
+    }
+
+    .regalo-principal:focus-visible {
+      outline: 2px solid #ffd0ec;
+      outline-offset: 10px;
+      border-radius: 10px;
+    }
+
+    @keyframes flotar {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+
+    .caja-principal {
+      position: absolute;
+      bottom: 0;
+      width: 190px;
+      height: 120px;
+      background: linear-gradient(135deg, #b64caa, #702a91);
+      border: 2px solid #f5b9ed;
+      border-radius: 8px;
+      box-shadow: 0 0 30px #d85acb66;
+    }
+
+    .tapa-principal {
+      position: absolute;
+      top: 25px;
+      left: -10px;
+      width: 210px;
+      height: 38px;
+      background: linear-gradient(135deg, #ed91d5, #b84caa);
+      border: 2px solid #ffd2f0;
+      border-radius: 7px;
+      z-index: 3;
+      transition: transform .8s ease;
+    }
+
+    .cinta-principal {
+      position: absolute;
+      left: 75px;
+      top: 25px;
+      width: 40px;
+      height: 140px;
+      background: linear-gradient(90deg, #ffe1f5, #f6a4df, #ffe1f5);
+      z-index: 2;
+    }
+
+    .lazo-principal {
+      position: absolute;
+      top: -9px;
+      left: 70px;
+      width: 50px;
+      height: 35px;
+      z-index: 4;
+      font-size: 34px;
+    }
+
+    .regalo-principal.abierto .tapa-principal {
+      transform: translate(35px, -75px) rotate(18deg);
+    }
+
+    .regalo-principal.abierto .lazo-principal {
+      transform: translate(35px, -75px) rotate(18deg);
+      transition: transform .8s ease;
+    }
+
+    .instruccion {
+      color: #ffd6ed;
+      font-size: 1rem;
+      animation: parpadeo 1.8s infinite;
+    }
+
+    @keyframes parpadeo {
+      50% { opacity: .5; }
+    }
+
+    /* ANIMACIONES GENERALES */
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* BIENVENIDA */
+
+    .sorpresa {
+      display: none;
+      width: 100%;
+      max-width: 650px;
+      animation: aparecer 1s ease forwards;
+    }
+
+    .sorpresa.visible {
+      display: block;
+    }
+
+    .sorpresa h2 {
+      color: #ffc5e5;
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px #ff83c9;
+    }
+
+    .sorpresa h3 {
+      color: #e8c5ff;
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+    }
+
+    .sorpresa p {
+      color: #f4e4fa;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .corazon {
+      font-size: 3rem;
+      animation: latido 1.2s infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes latido {
+      50% { transform: scale(1.2); }
+    }
+
+    /* BOTONES */
+
+    .boton {
+      border: 1px solid #ffd0ec;
+      border-radius: 30px;
+      padding: 13px 25px;
+      color: white;
+      background: linear-gradient(135deg, #b94d9f, #7939a0);
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px #e77bc966;
+      transition: .3s;
+    }
+
+    .boton:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 28px #f78bc9;
+    }
+
+    .boton-regreso {
+      margin-top: 35px;
+      padding: 12px 24px;
+      border: 1px solid #ffd0ec;
+      border-radius: 30px;
+      color: white;
+      background: linear-gradient(135deg, #b94d9f, #7939a0);
+      font-size: .95rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px #e77bc966;
+      transition: .3s;
+    }
+
+    .boton-regreso:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #f78bc9;
+    }
+
+    /* SECCIÓN DE LOS TRES REGALOS */
+
+    .regalos-seccion {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      animation: aparecer 1s ease forwards;
+    }
+
+    .regalos-seccion.visible {
+      display: block;
+    }
+
+    .regalos-seccion h2 {
+      color: #ffd0eb;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 12px;
+      text-shadow: 0 0 18px #ff83c9;
+    }
+
+    .descripcion-regalos {
+      color: #ead5f4;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .regalos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .regalo-card {
+      min-width: 0;
+      min-height: 260px;
+      border: 1px solid #ffffff35;
+      border-radius: 20px;
+      padding: 25px 12px;
+      color: white;
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .regalo-card:hover {
+      transform: translateY(-9px);
+    }
+
+    .regalo-card:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    /* CAJA DIBUJADA */
+
+    .caja-visual {
+      position: relative;
+      width: 125px;
+      height: 115px;
+      margin: 15px auto 25px;
+      transition: transform .3s;
+    }
+
+    .regalo-card:hover .caja-visual {
+      transform: scale(1.06);
+    }
+
+    .cuerpo-regalo {
+      position: absolute;
+      bottom: 0;
+      width: 125px;
+      height: 78px;
+      border-radius: 5px 5px 12px 12px;
+      border: 2px solid #ffffff70;
+      box-shadow: 0 8px 25px #0006;
+    }
+
+    .tapa-regalo {
+      position: absolute;
+      top: 15px;
+      left: -7px;
+      width: 139px;
+      height: 25px;
+      border: 2px solid #ffffff80;
+      border-radius: 6px;
+      z-index: 3;
+      transition: transform .8s ease;
+    }
+
+    .liston-regalo {
+      position: absolute;
+      z-index: 2;
+      left: 48px;
+      bottom: 0;
+      width: 29px;
+      height: 78px;
+      background: #ffffffb5;
+    }
+
+    .lazo-regalo {
+      position: absolute;
+      z-index: 4;
+      top: -3px;
+      left: 40px;
+      font-size: 35px;
+      transition: transform .8s ease;
+    }
+
+    .regalo-card.abierto .tapa-regalo {
+      transform: translate(22px, -42px) rotate(15deg);
+    }
+
+    .regalo-card.abierto .lazo-regalo {
+      transform: translate(22px, -42px) rotate(15deg);
+    }
+
+    .nombre-regalo {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 9px;
+    }
+
+    .texto-regalo {
+      display: block;
+      font-size: .85rem;
+      color: #f0dff8;
+      line-height: 1.5;
+    }
+
+    /* LADYBUG */
+
+    .regalo-ladybug {
+      background: linear-gradient(145deg, #5c1422, #250d20);
+      border-color: #ef5968;
+      box-shadow: 0 0 20px #ed263744;
+    }
+
+    .regalo-ladybug:hover {
+      box-shadow: 0 0 30px #ef334c99;
+    }
+
+    .regalo-ladybug .cuerpo-regalo,
+    .regalo-ladybug .tapa-regalo {
+      background-color: #e5263d;
+      background-image: radial-gradient(#171018 3px, transparent 4px);
+      background-size: 23px 23px;
+    }
+
+    /* CAT NOIR */
+
+    .regalo-cat {
+      background: linear-gradient(145deg, #33302a, #10151a);
+      border-color: #c9aa53;
+      box-shadow: 0 0 20px #c9aa5333;
+    }
+
+    .regalo-cat:hover {
+      box-shadow: 0 0 30px #d9bd5c88;
+    }
+
+    .regalo-cat .cuerpo-regalo,
+    .regalo-cat .tapa-regalo {
+      background: linear-gradient(135deg, #17191b, #343638);
+      border-color: #d5b95e;
+    }
+
+    .regalo-cat .liston-regalo {
+      background: linear-gradient(90deg, #bda34d, #f3df8c, #bda34d);
+    }
+
+    /* SERPIENTE */
+
+    .regalo-serpiente {
+      background: linear-gradient(145deg, #075b50, #102b39);
+      border-color: #58d5ae;
+      box-shadow: 0 0 20px #27cda344;
+    }
+
+    .regalo-serpiente:hover {
+      box-shadow: 0 0 30px #35d6b199;
+    }
+
+    .regalo-serpiente .cuerpo-regalo,
+    .regalo-serpiente .tapa-regalo {
+      background: linear-gradient(135deg, #087b65, #13b99a);
+      border-color: #b8f6df;
+    }
+
+    .regalo-serpiente .liston-regalo {
+      background: linear-gradient(90deg, #d5bb65, #fff0a6, #d5bb65);
+    }
+
+    /* MENSAJE DEL REGALO */
+
+    .mensaje-regalo {
+      display: none;
+      max-width: 550px;
+      margin: 35px auto 0;
+      padding: 30px 22px;
+      border: 1px solid #e8a9e8;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #492451ed, #251535ed);
+      box-shadow: 0 0 30px #d875c644;
+      animation: aparecer .7s ease;
+    }
+
+    .mensaje-regalo.visible {
+      display: block;
+    }
+
+    .emoji-mensaje {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .mensaje-regalo h3 {
+      color: #ffd0eb;
+      font-size: 1.7rem;
+      margin-bottom: 15px;
+    }
+
+    .mensaje-regalo p {
+      color: #f4e4fa;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    /* IMAGEN Y MENSAJE PERSONALIZADO DE CADA REGALO */
+    .mensaje-regalo {
+      width: min(100%, 760px);
+      padding: clamp(18px, 3vw, 30px);
+      overflow: hidden;
+      border-color: var(--borde-regalo, #e8a9e8);
+      box-shadow: 0 0 30px var(--brillo-regalo, #d875c644);
+      transition: border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .imagen-mensaje {
+      display: block;
+      width: min(100%, 430px);
+      max-height: 560px;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 22px;
+      border: 1px solid var(--borde-regalo, #e8a9e8);
+      border-radius: 18px;
+      box-shadow: 0 0 24px var(--brillo-regalo, #d875c644);
+      background: #100d20;
+    }
+
+    .mensaje-regalo[data-regalo="ladybug"] {
+      --borde-regalo: #ef5968;
+      --brillo-regalo: #ef334c66;
+    }
+
+    .mensaje-regalo[data-regalo="cat"] {
+      --borde-regalo: #c9aa53;
+      --brillo-regalo: #d9bd5c66;
+    }
+
+    .mensaje-regalo[data-regalo="serpiente"] {
+      --borde-regalo: #58d5ae;
+      --brillo-regalo: #35d6b166;
+    }
+
+    .mensaje-regalo .frase-mensaje {
+      margin: 18px auto 24px;
+      padding-top: 17px;
+      max-width: 620px;
+      border-top: 1px solid var(--borde-regalo, #e8a9e8);
+      color: #ffe0f2;
+      font-style: italic;
+      font-weight: bold;
+      line-height: 1.7;
+    }
+
+    @keyframes aparecer-regalo {
+      from { opacity: 0; transform: translateY(22px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .mensaje-regalo.visible {
+      animation: aparecer-regalo .55s ease both;
+    }
+
+    @media (max-width: 600px) {
+      .imagen-mensaje {
+        width: 100%;
+        max-height: 62vh;
+      }
+      .mensaje-regalo h3 {
+        font-size: 1.45rem;
+      }
+      .mensaje-regalo p {
+        font-size: .98rem;
+      }
+    }
+
+    .boton-cerrar-regalo {
+      border: 1px solid #ffd0ec;
+      border-radius: 25px;
+      padding: 11px 22px;
+      color: white;
+      background: linear-gradient(135deg, #b94d9f, #7939a0);
+      cursor: pointer;
+      font-size: .95rem;
+    }
+
+    .boton-cerrar-regalo:hover {
+      box-shadow: 0 0 20px #f78bc9;
+    }
+
+    .boton-regresar-regalos {
+      margin-top: 30px;
+    }
+
+
+
+    /* NUESTROS RECUERDOS */
+    .recuerdos-seccion {
+      display: none;
+      width: 100%;
+      max-width: 1050px;
+      animation: aparecer 1s ease forwards;
+    }
+    .recuerdos-seccion.visible { display: block; }
+    .recuerdos-seccion h2 {
+      color: #ffd0eb;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 12px;
+      text-shadow: 0 0 18px #ff83c9;
+    }
+    .descripcion-recuerdos {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: #ead5f4;
+      line-height: 1.8;
+    }
+    .recuerdos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+    .recuerdo {
+      overflow: hidden;
+      border: 1px solid #eeb5e5;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #492451, #251535);
+      box-shadow: 0 8px 25px #0004, 0 0 16px #d875c633;
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+      color: white;
+      text-align: left;
+      padding: 0;
+    }
+    .recuerdo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px #0005, 0 0 22px #f78bc966;
+    }
+    .recuerdo img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #70406f, #2b1a3e);
+    }
+    .recuerdo span {
+      display: block;
+      padding: 13px 15px;
+      color: #ffe0f2;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .nota-fotos {
+      margin: 22px auto 0;
+      color: #d9c4e8;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    .visor-recuerdo {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: #100817ed;
+    }
+    .visor-recuerdo[hidden] { display: none !important; }
+    .visor-recuerdo img {
+      display: block;
+      max-width: min(900px, 92vw);
+      max-height: 78vh;
+      object-fit: contain;
+      border: 2px solid #ffd0ec;
+      border-radius: 14px;
+      box-shadow: 0 0 35px #e77bc966;
+    }
+    .cerrar-visor {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      border: 1px solid #ffd0ec;
+      border-radius: 50%;
+      width: 43px;
+      height: 43px;
+      color: white;
+      background: #7939a0;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .botones-bienvenida {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    @media(max-width: 700px) {
+      .recuerdos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .recuerdo img { height: 170px; }
+    }
+    @media(max-width: 430px) {
+      .recuerdos-grid { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; }
+      .recuerdo img { height: 220px; }
+    }
+
+    @media(max-width: 650px) {
+      .regalos-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin: auto;
+      }
+
+      .regalo-card {
+        min-height: 230px;
+      }
+
+      .subtitulo {
+        margin-bottom: 50px;
+      }
+    }
+
+
+    /* NUESTRO VIDEO ANIMADO */
+    .video-seccion {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      animation: aparecer 1s ease forwards;
+    }
+    .video-seccion.visible { display: block; }
+    .video-seccion h2 {
+      color: #ffd0eb;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 12px;
+      text-shadow: 0 0 18px #ff83c9;
+    }
+    .video-intro {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #ead5f4;
+      line-height: 1.8;
+    }
+    .cine-pantalla {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 22px;
+      border: 1px solid #f3c4ee88;
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at 50% 45%, #8d4b9a88, transparent 38%),
+        linear-gradient(145deg, #211333, #100d25 60%, #351b46);
+      box-shadow: 0 0 35px #d875c644, inset 0 0 35px #e9a4ff18;
+    }
+    .cine-pantalla::before,
+    .cine-pantalla::after {
+      content: "✦     ·       ✧       ·       ✦";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      color: #ffe6fa;
+      letter-spacing: 18px;
+      opacity: .65;
+      pointer-events: none;
+      animation: brillar-cine 4s ease-in-out infinite alternate;
+    }
+    .cine-pantalla::before { top: 25px; }
+    .cine-pantalla::after { bottom: 25px; animation-delay: 1.5s; }
+    @keyframes brillar-cine {
+      from { opacity: .2; transform: translateY(0); }
+      to { opacity: .85; transform: translateY(-5px); }
+    }
+    .escena-video {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 650px;
+      animation: escena-entrada 1.2s ease both;
+    }
+    @keyframes escena-entrada {
+      from { opacity: 0; transform: translateY(18px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .simbolo-video {
+      min-height: 145px;
+      display: grid;
+      place-items: center;
+      font-size: clamp(4.5rem, 12vw, 7rem);
+      filter: drop-shadow(0 0 22px #ff9cdd);
+      animation: flotar-video 3s ease-in-out infinite;
+    }
+    @keyframes flotar-video {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.06); }
+    }
+    .escena-video h3 {
+      color: #ffe0f2;
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
+      margin: 15px 0;
+      text-shadow: 0 0 18px #ff83c9;
+    }
+    .escena-video p {
+      color: #f6eafa;
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+      line-height: 1.9;
+      max-width: 590px;
+      margin: auto;
+    }
+    .video-controles {
+      max-width: 700px;
+      margin: 20px auto 0;
+      display: grid;
+      gap: 14px;
+    }
+    .video-progreso {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #ffffff25;
+    }
+    .video-progreso span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #c66bda, #ffd0ec);
+      box-shadow: 0 0 12px #ff9cdd;
+      transition: width .4s linear;
+    }
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e8c8f4;
+      font-size: .9rem;
+    }
+    .video-botones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .video-nota-musica {
+      color: #d9c4e8;
+      font-size: .88rem;
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+    .video-seccion audio {
+      width: min(100%, 420px);
+      margin: 8px auto 0;
+      display: block;
+      filter: sepia(.15) saturate(.8);
+    }
+    @media(max-width: 600px) {
+      .cine-pantalla { min-height: 390px; padding: 28px 18px; }
+      .simbolo-video { min-height: 120px; }
+      .video-meta { font-size: .8rem; }
+    }
+
+    /* CARTA DE CUMPLEAÑOS */
+    .carta-seccion {
+      display: none;
+      width: 100%;
+      max-width: 850px;
+      animation: aparecer 1s ease forwards;
+    }
+    .carta-seccion.visible { display: block; }
+    .carta-seccion h2 {
+      color: #ffd0eb;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 12px;
+      text-shadow: 0 0 18px #ff83c9;
+    }
+    .carta-intro {
+      color: #ead5f4;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+    .sobre-contenedor {
+      width: min(100%, 520px);
+      margin: 35px auto 25px;
+      perspective: 1000px;
+    }
+    .sobre {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 270px;
+      padding: 0;
+      font: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid #ffd0ec;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f7b8dc, #bd72b8);
+      box-shadow: 0 15px 40px #08051288, 0 0 28px #f78bc966;
+      cursor: pointer;
+      overflow: visible;
+      transition: transform .35s ease;
+    }
+    .sobre:hover { transform: translateY(-5px); }
+    .sobre-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #e99acb, #a94b9d);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      z-index: 3;
+    }
+    .sobre-solapa {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 65%;
+      background: linear-gradient(145deg, #ffd6eb, #d77cbd);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .85s ease;
+      z-index: 4;
+      filter: drop-shadow(0 3px 3px #57204c55);
+    }
+    .sobre-corazon {
+      position: absolute;
+      z-index: 5;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      transition: opacity .3s ease;
+      filter: drop-shadow(0 0 12px #fff);
+    }
+    .sobre-texto {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      text-shadow: 0 2px 5px #68265d;
+    }
+    .sobre.abierto .sobre-solapa { transform: rotateX(180deg); z-index: 1; }
+    .sobre.abierto .sobre-corazon { opacity: 0; }
+    .carta-papel {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: min(100% - 12px, 650px);
+      margin: -30px auto 0;
+      padding: 30px clamp(18px, 5vw, 42px);
+      border: 1px solid #f4c9e6;
+      border-radius: 14px;
+      color: #54304f;
+      text-align: left;
+      background: linear-gradient(160deg, #fff9fd, #fbe8f5);
+      box-shadow: 0 15px 35px #08051288;
+      animation: subir-carta 1s ease both;
+    }
+    .carta-papel.visible { display: block; }
+    @keyframes subir-carta {
+      from { opacity: 0; transform: translateY(45px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .carta-papel h3 {
+      color: #a4478d;
+      text-align: center;
+      font-size: clamp(1.35rem, 4vw, 1.8rem);
+      margin-bottom: 22px;
+    }
+    .carta-papel p {
+      display: none;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.9;
+      margin: 0 0 17px;
+      opacity: 1;
+      transform: none;
+    }
+    .carta-papel p.revelado {
+      display: block;
+      animation: aparecer .65s ease both;
+    }
+    .firma-carta {
+      color: #a4478d;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 25px !important;
+    }
+    .carta-acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    @media(max-width: 600px) {
+      .sobre { height: 225px; }
+      .carta-papel { padding: 25px 19px; }
+      .carta-papel p { font-size: .96rem; }
+    }
+
+
+    /* 100 RAZONES: FRASCO MAGICO */
+    .razones-seccion {
+      display: none;
+      width: 100%;
+      max-width: 850px;
+      animation: aparecer 1s ease forwards;
+    }
+    .razones-seccion.visible { display: block; }
+    .razones-seccion h2 {
+      color: #ffd0eb;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 12px;
+      text-shadow: 0 0 18px #ff83c9;
+    }
+    .razones-intro {
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: #ead5f4;
+      line-height: 1.8;
+    }
+    .frasco-escena {
+      position: relative;
+      width: min(100%, 430px);
+      min-height: 340px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .frasco {
+      position: relative;
+      width: 220px;
+      height: 250px;
+      margin-top: 45px;
+      border: 5px solid #e8c9f4;
+      border-top: 0;
+      border-radius: 28px 28px 48px 48px;
+      background: linear-gradient(110deg, #ffffff35, #f7c9ef18 45%, #ffffff30);
+      box-shadow: inset 12px 0 18px #ffffff20, inset -10px 0 18px #e9a8ed22, 0 12px 35px #08051266, 0 0 28px #f78bc955;
+      overflow: hidden;
+    }
+    .frasco::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8px;
+      right: 8px;
+      height: 18px;
+      border-radius: 0 0 12px 12px;
+      background: #f7d9f2aa;
+    }
+    .frasco-tapa {
+      position: absolute;
+      top: 31px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 27px;
+      border: 2px solid #ffe4f5;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #a64d9b, #f1a8d9, #a64d9b);
+      box-shadow: 0 5px 12px #0005;
+      z-index: 2;
+    }
+    .corazones-frasco {
+      position: absolute;
+      inset: 30px 12px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: end;
+      align-items: center;
+      justify-content: center;
+      gap: 5px 7px;
+      padding: 8px;
+      font-size: 25px;
+      opacity: .92;
+      transition: transform .5s ease;
+    }
+    .frasco.destapado .corazones-frasco {
+      animation: saltar-corazones .7s ease;
+    }
+    @keyframes saltar-corazones {
+      0% { transform: translateY(0); }
+      45% { transform: translateY(-18px) rotate(-4deg); }
+      100% { transform: translateY(0); }
+    }
+    .brillo-frasco {
+      position: absolute;
+      top: 42px;
+      left: 24px;
+      width: 15px;
+      height: 145px;
+      border-radius: 50%;
+      background: #ffffff30;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+    .razon-contador {
+      color: #f7d8f1;
+      font-weight: bold;
+      margin: 10px 0 14px;
+    }
+    .razon-tarjeta {
+      width: min(100%, 620px);
+      min-height: 145px;
+      margin: 0 auto 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid #ffd0ec;
+      border-radius: 22px;
+      color: #59314f;
+      background: linear-gradient(145deg, #fff9fd, #f9e2f2);
+      box-shadow: 0 12px 35px #08051266, 0 0 24px #f78bc955;
+    }
+    .razon-numero {
+      color: #a4478d;
+      font-size: .9rem;
+      font-weight: bold;
+    }
+    .razon-texto {
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      line-height: 1.7;
+      font-weight: bold;
+    }
+    .razon-tarjeta.animar { animation: revelar-razon .65s ease both; }
+    @keyframes revelar-razon {
+      from { opacity: 0; transform: translateY(16px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .razones-progreso {
+      width: min(100%, 620px);
+      height: 8px;
+      margin: 0 auto 22px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #ffffff30;
+    }
+    .razones-progreso span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #c66bda, #ffd0ec);
+      box-shadow: 0 0 12px #ff9cdd;
+      transition: width .45s ease;
+    }
+    .razones-acciones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .razon-final {
+      max-width: 620px;
+      margin: 22px auto 0;
+      color: #ffe0f2;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      text-shadow: 0 0 12px #ff83c9;
+      animation: aparecer .8s ease both;
+    }
+    @media(max-width: 500px) {
+      .frasco-escena { min-height: 305px; }
+      .frasco { transform: scale(.9); }
+      .razon-tarjeta { padding: 24px 18px; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+  <div class="estrellas" aria-hidden="true"></div>
+
+  <main class="contenedor">
+
+    <!-- PANTALLA INICIAL -->
+    <section id="inicio">
+
+      <h1 class="titulo">Tengo algo para ti... 💗</h1>
+
+      <p class="subtitulo">
+        Una pequeña sorpresa para alguien muy especial.
+      </p>
+
+      <div
+        class="regalo-principal"
+        id="regaloPrincipal"
+        onclick="abrirRegaloPrincipal()"
+        role="button"
+        tabindex="0"
+        aria-label="Abrir regalo de cumpleaños"
+        onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); abrirRegaloPrincipal(); }"
+      >
+        <div class="tapa-principal"></div>
+        <div class="lazo-principal">🎀</div>
+        <div class="caja-principal"></div>
+        <div class="cinta-principal"></div>
+      </div>
+
+      <p class="instruccion">
+        ✨ Haz clic en el regalo para abrirlo ✨
+      </p>
+
+    </section>
+
+    <!-- MENSAJE DE BIENVENIDA -->
+    <section class="sorpresa" id="sorpresa">
+
+      <div class="corazon">💗</div>
+
+      <h2>¡Feliz cumpleaños!</h2>
+
+      <h3>Mi Corazón de Melón · My Girl</h3>
+
+      <p>
+        Hoy es un día muy especial porque celebramos
+        la existencia de una persona maravillosa.
+        Quiero que esta sorpresa te recuerde lo
+        importante y especial que eres para mí.
+      </p>
+
+      <p>
+        Esto es solamente el comienzo de algo que
+        preparé con muchísimo cariño para ti.
+      </p>
+
+
+      <div class="botones-bienvenida">
+        <button class="boton" type="button" onclick="mostrarRecuerdos()">
+          Nuestros recuerdos 📸
+        </button>
+        <button class="boton" type="button" onclick="mostrarRegalos()">
+          Descubrir mis regalos ✨
+        </button>
+        <button class="boton" type="button" onclick="mostrarVideo()">
+          Nuestro video 🎬
+        </button>
+        <button class="boton" type="button" onclick="mostrarCarta()">
+          Una carta para ti 💌
+        </button>
+        <button class="boton" type="button" onclick="mostrarRazones()">
+          100 razones por las que te amo 💗
+        </button>
+      </div>
+
+    </section>
+
+    <!-- NUESTROS RECUERDOS -->
+    <section class="recuerdos-seccion" id="recuerdosSeccion">
+      <div class="corazon">💗</div>
+      <h2>Nuestros recuerdos</h2>
+      <p class="descripcion-recuerdos">
+        Cada fotografía guarda un momento que quiero conservar contigo.
+        Gracias por formar parte de mis recuerdos favoritos.
+      </p>
+
+      <div class="recuerdos-grid">
+        <button class="recuerdo" type="button" onclick="abrirRecuerdo('./recuerdos/recuerdo-1.jpg', 'Nuestro recuerdo 1')">
+          <img src="./recuerdos/recuerdo-1.jpg" alt="Nuestro recuerdo 1" loading="lazy">
+          <span>Un momento especial 💗</span>
+        </button>
+        <button class="recuerdo" type="button" onclick="abrirRecuerdo('./recuerdos/recuerdo-2.jpg', 'Nuestro recuerdo 2')">
+          <img src="./recuerdos/recuerdo-2.jpg" alt="Nuestro recuerdo 2" loading="lazy">
+          <span>De esos días que no olvido ✨</span>
+        </button>
+        <button class="recuerdo" type="button" onclick="abrirRecuerdo('./recuerdos/recuerdo-3.jpg', 'Nuestro recuerdo 3')">
+          <img src="./recuerdos/recuerdo-3.jpg" alt="Nuestro recuerdo 3" loading="lazy">
+          <span>Una sonrisa para guardar 🌷</span>
+        </button>
+        <button class="recuerdo" type="button" onclick="abrirRecuerdo('./recuerdos/recuerdo-4.jpg', 'Nuestro recuerdo 4')">
+          <img src="./recuerdos/recuerdo-4.jpg" alt="Nuestro recuerdo 4" loading="lazy">
+          <span>Mi lugar favorito es contigo 🫶</span>
+        </button>
+        <button class="recuerdo" type="button" onclick="abrirRecuerdo('./recuerdos/recuerdo-5.jpg', 'Nuestro recuerdo 5')">
+          <img src="./recuerdos/recuerdo-5.jpg" alt="Nuestro recuerdo 5" loading="lazy">
+          <span>Otro instante inolvidable 💕</span>
+        </button>
+        <button class="recuerdo" type="button" onclick="abrirRecuerdo('./recuerdos/recuerdo-6.jpg', 'Nuestro recuerdo 6')">
+          <img src="./recuerdos/recuerdo-6.jpg" alt="Nuestro recuerdo 6" loading="lazy">
+          <span>Y muchos momentos más… 💞</span>
+        </button>
+      </div>
+
+      <p class="nota-fotos">
+        Las fotografías se colocan en la carpeta <strong>recuerdos</strong> con los nombres
+        recuerdo-1.jpg hasta recuerdo-6.jpg.
+      </p>
+      <button class="boton boton-regresar-regalos" type="button" onclick="volverABienvenidaDesdeRecuerdos()">
+        ← Volver a mi cumpleaños
+      </button>
+    </section>
+
+    <!-- VISOR PARA AMPLIAR FOTOGRAFÍAS -->
+    <div class="visor-recuerdo" id="visorRecuerdo" hidden onclick="cerrarRecuerdo()">
+      <button class="cerrar-visor" type="button" aria-label="Cerrar fotografía" onclick="event.stopPropagation(); cerrarRecuerdo()">×</button>
+      <img id="imagenAmpliada" src="" alt="Fotografía ampliada" onclick="event.stopPropagation()">
+    </div>
+
+
+    <!-- NUESTRO VIDEO: HISTORIA DE AMOR ANIMADA -->
+    <section class="video-seccion" id="videoSeccion">
+      <div class="corazon">💗</div>
+      <h2>Una historia que sigue escribiéndose</h2>
+      <p class="video-intro">
+        No hacen falta fotografías para guardar algo bonito.
+        Esta pequeña historia está hecha de palabras, estrellas y todo lo que quiero vivir contigo.
+      </p>
+
+      <div class="cine-pantalla" aria-live="polite">
+        <div class="escena-video" id="escenaVideo">
+          <div class="simbolo-video" id="simboloVideo">🌌</div>
+          <h3 id="tituloEscena">Para ti, mi Corazón de Melón</h3>
+          <p id="textoEscena">Esta historia es un pequeño regalo hecho especialmente para ti.</p>
+        </div>
+      </div>
+
+      <div class="video-controles">
+        <div class="video-meta">
+          <span id="numeroEscena">Escena 1 de 8</span>
+          <span id="tiempoVideo">01:36</span>
+        </div>
+        <div class="video-progreso" aria-label="Progreso de la historia">
+          <span id="barraVideo"></span>
+        </div>
+        <div class="video-botones">
+          <button class="boton" id="iniciarVideo" type="button" onclick="iniciarHistoria()">▶ Comenzar historia</button>
+          <button class="boton" id="pausarVideo" type="button" onclick="alternarPausaVideo()" hidden>Ⅱ Pausar</button>
+          <button class="boton" id="siguienteVideo" type="button" onclick="siguienteEscena()" hidden>Continuar ✨</button>
+          <button class="boton" id="reiniciarVideo" type="button" onclick="reiniciarHistoria()" hidden>↻ Volver a verla</button>
+        </div>
+        <p class="video-nota-musica">
+          La música instrumental es opcional. Si agregas tu canción, colócala en
+          <strong>musica/instrumental-romantica.mpeg</strong>.
+        </p>
+        <audio id="musicaVideo" controls loop preload="none">
+          <source src="./musica/instrumental-romantica.mpeg" type="audio/mpeg">
+          Tu navegador no puede reproducir este audio.
+        </audio>
+      </div>
+
+      <button class="boton boton-regresar-regalos" type="button" onclick="volverABienvenidaDesdeVideo()">
+        ← Volver a mi cumpleaños
+      </button>
+    </section>
+
+    <!-- UNA CARTA PARA ANA -->
+    <section class="carta-seccion" id="cartaSeccion">
+      <div class="corazon">💌</div>
+      <h2>Un deseo para ti, mi Ana hermosa 🌷</h2>
+      <p class="carta-intro">
+        Preparé estas palabras para tu cumpleaños. Abre el sobre y descubre tu mensaje, poquito a poquito. 💗
+      </p>
+
+      <div class="sobre-contenedor">
+        <button class="sobre" id="sobreCarta" type="button" onclick="abrirCarta()" aria-label="Abrir la carta de cumpleaños">
+          <span class="sobre-solapa"></span>
+          <span class="sobre-corazon">💗</span>
+          <span class="sobre-base"></span>
+          <span class="sobre-texto">Para mi Ana preciosa 👑</span>
+        </button>
+      </div>
+
+      <article class="carta-papel" id="cartaPapel" aria-live="polite">
+        <h3>💌🌷 Un deseo para ti, mi Ana hermosa 💗👑</h3>
+        <p>Mi niña preciosa, mi Ana hermosa. 🥹💖🎀</p>
+        <p>Hoy es tu día y quiero desearte muchísimas cosas bonitas. 🎂🎉✨ Quiero que la vida te sorprenda de las maneras más hermosas, que nunca te falten razones para sonreír y que cada nuevo amanecer venga acompañado de una ilusión, una oportunidad y un motivo para seguir adelante. 🌅🌈🦋</p>
+        <p>Deseo que todos esos sueños que guardas en tu corazón poquito a poquito se conviertan en realidad. 🌷💫 Que nunca te falten fuerzas para luchar por lo que quieres, valentía para intentar cosas nuevas y confianza para recordar lo increíble que eres. 🥹🫶🏻💗 Quiero verte alcanzar cada una de tus metas, celebrar tus logros y sentirte orgullosa de todo lo que eres capaz de conseguir. 🏆👑💕</p>
+        <p>Ojalá pudiera regalarte un cielo lleno de estrellas para que cada una representara un deseo bonito para tu vida. 🌌⭐🌙 Una por cada sonrisa que todavía te espera, otra por cada aventura que vivirás, otra por cada sueño que cumplirás y muchísimas más para todos esos momentos maravillosos que aún no conoces. ✨🌠💖</p>
+        <p>Quiero que este nuevo año esté lleno de experiencias inolvidables. 🧸🌸 Que conozcas lugares preciosos, escuches canciones que te hagan sentir cosas bonitas, recibas sorpresas inesperadas y tengas días tan felices que desees detener el tiempo. 🎶🌻🎁💞 Y cuando lleguen los días difíciles, recuerda que también eres fuerte, que puedes superar muchísimo y que mereces tratarte siempre con amor y paciencia. 🫂❤️‍🩹</p>
+        <p>También quiero desearte que nunca pierdas esa esencia tan tuya. 🥺💕 Que sigas teniendo motivos para emocionarte por las pequeñas cosas, que nunca dejes de reír por tonterías, de imaginar cosas bonitas y de perseguir aquello que hace brillar tus ojitos. 🦋🌷✨ Nunca permitas que el mundo apague esa luz tan especial que llevas contigo. 💗👑</p>
+        <p>Y sabes algo, mi Ana... 🥹💌 Me encantaría que el tiempo nos regalara muchísimas oportunidades para seguir creando momentos juntos. Quiero que todavía nos queden canciones por escuchar, lugares por conocer, historias por contar, abrazos por compartir y muchísimas aventuras por vivir. 👫🏻🌎🎶💞 No sé qué nos espera en cada capítulo, pero me ilusiona pensar en todas las páginas que todavía podemos escribir. 📖❤️</p>
+        <p>Hoy quiero que disfrutes muchísimo, que sonrías, que te consientan, que recibas todo el cariño que mereces y que guardes este día como un recuerdo precioso. 🎂🎀🥳🌹 Porque hoy celebramos algo maravilloso: ¡tu existencia! 💖✨</p>
+        <p><strong>Feliz cumpleaños, mi Ana preciosa.</strong> 🥹🎉🎂👑 Que la vida te abrace con cosas bonitas, que tus sueños florezcan y que nunca te falten amor, salud, felicidad y motivos para sonreír. 🌷🦋🌈💗</p>
+        <p class="firma-carta">Con muchísimo cariño y los mejores deseos para ti... 💌🫶🏻<br><br>Para mi niña hermosa, hoy, mañana y en todos los cumpleaños que estén por venir. 💗👑🌹✨</p>
+      </article>
+
+      <div class="carta-acciones">
+        <button class="boton" id="revelarCartaBtn" type="button" onclick="revelarSiguienteParrafo()" hidden>Seguir leyendo 💗</button>
+        <button class="boton" id="reiniciarCartaBtn" type="button" onclick="reiniciarCarta()" hidden>Volver a leer 💌</button>
+      </div>
+      <button class="boton boton-regresar-regalos" type="button" onclick="volverABienvenidaDesdeCarta()">
+        ← Volver a mi cumpleaños
+      </button>
+    </section>
+
+
+    <!-- 100 RAZONES POR LAS QUE TE AMO -->
+    <section class="razones-seccion" id="razonesSeccion">
+      <div class="corazon">💗</div>
+      <h2>100 razones por las que te amo 🫙</h2>
+      <p class="razones-intro">
+        Dentro de este frasquito guardé 100 pequeñas razones. Descúbrelas una por una,
+        porque cada una tiene algo que quiero que sepas. 💌✨
+      </p>
+
+      <div class="frasco-escena" aria-hidden="true">
+        <div class="frasco-tapa"></div>
+        <div class="frasco" id="frascoRazones">
+          <div class="corazones-frasco" id="corazonesFrasco">💗 💖 💕 💘 💝 💞 💓 💗 💖 💕 💘 💝 💞 💓 💗 💖</div>
+          <div class="brillo-frasco"></div>
+        </div>
+      </div>
+
+      <div class="razon-contador" id="razonContador">Razón 0 de 100</div>
+      <div class="razones-progreso"><span id="progresoRazones"></span></div>
+
+      <article class="razon-tarjeta" id="razonTarjeta" aria-live="polite">
+        <div class="razon-numero" id="razonNumero">UN DETALLE PARA TI 💗</div>
+        <p class="razon-texto" id="razonTexto">Pulsa el botón para descubrir la primera razón. 🥹</p>
+      </article>
+
+      <div class="razones-acciones">
+        <button class="boton" id="descubrirRazonBtn" type="button" onclick="descubrirRazon()">
+          Descubrir una razón 💗
+        </button>
+        <button class="boton" id="reiniciarRazonesBtn" type="button" onclick="reiniciarRazones()" hidden>
+          Volver a descubrirlas ↻
+        </button>
+      </div>
+
+      <p class="razon-final" id="razonFinal" hidden>
+        Y aunque hoy hayas descubierto estas 100 razones, sé que todavía podría encontrar
+        muchísimas más. Gracias por ser tú, mi Ana hermosa. 💗👑🌷
+      </p>
+
+      <button class="boton boton-regresar-regalos" type="button" onclick="volverABienvenidaDesdeRazones()">
+        ← Volver a mi cumpleaños
+      </button>
+    </section>
+
+    <!-- TRES REGALOS MIRACULOUS -->
+    <section class="regalos-seccion" id="regalosSeccion">
+
+      <div class="corazon">💗</div>
+
+      <h2>Tres regalos para ti</h2>
+
+      <p class="descripcion-regalos">
+        Cada uno guarda una pequeña sorpresa.
+        Elige cuál quieres abrir primero,
+        mi Corazón de Melón.
+      </p>
+
+      <div class="regalos-grid">
+
+        <!-- LADYBUG -->
+        <button
+          type="button"
+          class="regalo-card regalo-ladybug"
+          id="cajaLadybug"
+          onclick="abrirRegaloEspecial('ladybug')"
+        >
+
+          <div class="caja-visual">
+            <div class="tapa-regalo"></div>
+            <div class="lazo-regalo">🎀</div>
+            <div class="cuerpo-regalo"></div>
+            <div class="liston-regalo"></div>
+          </div>
+
+          <span class="nombre-regalo">🐞 Ladybug</span>
+
+          <span class="texto-regalo">
+            Un regalo lleno de magia
+          </span>
+
+        </button>
+
+        <!-- CAT NOIR -->
+        <button
+          type="button"
+          class="regalo-card regalo-cat"
+          id="cajaCat"
+          onclick="abrirRegaloEspecial('cat')"
+        >
+
+          <div class="caja-visual">
+            <div class="tapa-regalo"></div>
+            <div class="lazo-regalo">🎀</div>
+            <div class="cuerpo-regalo"></div>
+            <div class="liston-regalo"></div>
+          </div>
+
+          <span class="nombre-regalo">🐈‍⬛ Cat Noir</span>
+
+          <span class="texto-regalo">
+            Una sorpresa especial
+          </span>
+
+        </button>
+
+        <!-- MIRACULOUS DE LA SERPIENTE -->
+        <button
+          type="button"
+          class="regalo-card regalo-serpiente"
+          id="cajaSerpiente"
+          onclick="abrirRegaloEspecial('serpiente')"
+        >
+
+          <div class="caja-visual">
+            <div class="tapa-regalo"></div>
+            <div class="lazo-regalo">🎀</div>
+            <div class="cuerpo-regalo"></div>
+            <div class="liston-regalo"></div>
+          </div>
+
+          <span class="nombre-regalo">🐍 Serpiente</span>
+
+          <span class="texto-regalo">
+            Un secreto por descubrir
+          </span>
+
+        </button>
+
+      </div>
+
+      <!-- CONTENIDO DEL REGALO ABIERTO -->
+      <div
+        class="mensaje-regalo"
+        id="mensajeRegalo"
+        aria-live="polite"
+        aria-atomic="true"
+        hidden
+      >
+        <img
+          class="imagen-mensaje"
+          id="imagenMensaje"
+          src="./imagenes/regalos/ladybug.png"
+          alt="Ladybug y Cat Noir compartiendo un momento romántico"
+        >
+
+        <div class="emoji-mensaje" id="emojiMensaje">🐞❤️</div>
+
+        <h3 id="tituloMensaje">El regalo de Ladybug</h3>
+
+        <p id="textoMensaje"></p>
+
+        <p class="frase-mensaje" id="fraseMensaje"></p>
+
+        <button
+          class="boton-cerrar-regalo"
+          type="button"
+          onclick="cerrarRegaloEspecial()"
+        >
+          Cerrar regalo
+        </button>
+      </div>
+
+      <button
+        class="boton boton-regresar-regalos"
+        type="button"
+        onclick="volverABienvenida()"
+      >
+        ← Volver a mi cumpleaños
+      </button>
+
+    </section>
+
+    <!-- REGRESAR AL MENÚ PRINCIPAL -->
+    <button
+      type="button"
+      class="boton-regreso"
+      onclick="window.location.href='./index.html#menu'"
+    >
+      ← Volver al menú principal 💗
+    </button>
+
+  </main>
+
+  <script>
+
+
+
+    // ELEMENTOS
+    const inicio = document.getElementById("inicio");
+    const regaloPrincipal = document.getElementById("regaloPrincipal");
+    const bienvenida = document.getElementById("sorpresa");
+    const regalosSeccion = document.getElementById("regalosSeccion");
+    const mensajeRegalo = document.getElementById("mensajeRegalo");
+
+    let regaloActual = null;
+    const recuerdosSeccion = document.getElementById("recuerdosSeccion");
+    const visorRecuerdo = document.getElementById("visorRecuerdo");
+    const imagenAmpliada = document.getElementById("imagenAmpliada");
+
+    const videoSeccion = document.getElementById("videoSeccion");
+    const escenaVideo = document.getElementById("escenaVideo");
+    const simboloVideo = document.getElementById("simboloVideo");
+    const tituloEscena = document.getElementById("tituloEscena");
+    const textoEscena = document.getElementById("textoEscena");
+    const numeroEscena = document.getElementById("numeroEscena");
+    const tiempoVideo = document.getElementById("tiempoVideo");
+    const barraVideo = document.getElementById("barraVideo");
+    const musicaVideo = document.getElementById("musicaVideo");
+    const iniciarVideoBtn = document.getElementById("iniciarVideo");
+    const pausarVideoBtn = document.getElementById("pausarVideo");
+    const siguienteVideoBtn = document.getElementById("siguienteVideo");
+    const reiniciarVideoBtn = document.getElementById("reiniciarVideo");
+
+    // CARTA INTERACTIVA
+    const cartaSeccion = document.getElementById("cartaSeccion");
+    const sobreCarta = document.getElementById("sobreCarta");
+    const cartaPapel = document.getElementById("cartaPapel");
+    const revelarCartaBtn = document.getElementById("revelarCartaBtn");
+    const reiniciarCartaBtn = document.getElementById("reiniciarCartaBtn");
+    const parrafosCarta = Array.from(cartaPapel.querySelectorAll("p"));
+    let parrafoCartaActual = 0;
+
+    function mostrarCarta() {
+      bienvenida.classList.remove("visible");
+      bienvenida.style.display = "none";
+      recuerdosSeccion.classList.remove("visible");
+      videoSeccion.classList.remove("visible");
+      regalosSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      cartaSeccion.classList.add("visible");
+      reiniciarCarta();
+      cartaSeccion.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function abrirCarta() {
+      if (sobreCarta.classList.contains("abierto")) return;
+      sobreCarta.classList.add("abierto");
+      setTimeout(() => {
+        cartaPapel.classList.add("visible");
+        revelarCartaBtn.hidden = false;
+        revelarSiguienteParrafo();
+        cartaPapel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 700);
+    }
+
+    function revelarSiguienteParrafo() {
+      if (parrafoCartaActual < parrafosCarta.length) {
+        parrafosCarta[parrafoCartaActual].classList.add("revelado");
+        parrafoCartaActual++;
+        if (parrafoCartaActual >= parrafosCarta.length) {
+          revelarCartaBtn.hidden = true;
+          reiniciarCartaBtn.hidden = false;
+          setTimeout(() => reiniciarCartaBtn.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+        } else {
+          revelarCartaBtn.textContent = "Continuar leyendo ✨";
+          setTimeout(() => revelarCartaBtn.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+        }
+      }
+    }
+
+    function reiniciarCarta() {
+      parrafoCartaActual = 0;
+      sobreCarta.classList.remove("abierto");
+      cartaPapel.classList.remove("visible");
+      parrafosCarta.forEach(parrafo => parrafo.classList.remove("revelado"));
+      revelarCartaBtn.hidden = true;
+      reiniciarCartaBtn.hidden = true;
+      revelarCartaBtn.textContent = "Seguir leyendo 💗";
+    }
+
+    function volverABienvenidaDesdeCarta() {
+      cartaSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      bienvenida.style.display = "";
+      bienvenida.classList.add("visible");
+      bienvenida.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // 100 RAZONES PARA ANA
+    const razonesSeccion = document.getElementById("razonesSeccion");
+    const frascoRazones = document.getElementById("frascoRazones");
+    const razonContador = document.getElementById("razonContador");
+    const progresoRazones = document.getElementById("progresoRazones");
+    const razonTarjeta = document.getElementById("razonTarjeta");
+    const razonNumero = document.getElementById("razonNumero");
+    const razonTexto = document.getElementById("razonTexto");
+    const descubrirRazonBtn = document.getElementById("descubrirRazonBtn");
+    const reiniciarRazonesBtn = document.getElementById("reiniciarRazonesBtn");
+    const razonFinal = document.getElementById("razonFinal");
+    let indiceRazon = 0;
+
+    const listaRazones = [
+      "Porque tu sonrisa tiene una manera única de mejorar cualquier día. 😊💗",
+      "Porque me encanta la forma en que eres tú misma, sin intentar parecerte a nadie. 🌷",
+      "Porque hasta una conversación sencilla contigo puede convertirse en mi momento favorito. 💬💕",
+      "Porque tienes una luz que se nota incluso cuando no te das cuenta. ✨",
+      "Porque me gusta conocer cada pequeño detalle de tu mundo. 🌎",
+      "Porque tus ocurrencias consiguen sacarme una sonrisa. 😂💞",
+      "Porque haces que los momentos cotidianos tengan algo especial. 🥹",
+      "Porque admiro la persona que eres y todo lo que estás construyendo. 👑",
+      "Porque tu manera de mirar el mundo me parece preciosa. 🌈",
+      "Porque me encanta cuando compartes conmigo algo que te emociona. 💌",
+      "Porque tu risa es de esos sonidos que quisiera escuchar muchas veces. 🎶",
+      "Porque tienes detalles que se quedan en mi memoria. 🌸",
+      "Porque contigo puedo hablar de cosas importantes y también de puras tonterías. 🤭",
+      "Porque me inspiras a ser una mejor versión de mí. 🌱",
+      "Porque me gusta cómo pronuncias ciertas palabras y cómo cuentas tus historias. 🥰",
+      "Porque cada mensaje tuyo puede cambiar el rumbo de mi día. 📱💗",
+      "Porque tienes sueños que merecen convertirse en realidad. 🌠",
+      "Porque me encanta celebrar tus logros, grandes o pequeños. 🎉",
+      "Porque tu presencia puede hacer que todo se sienta un poquito más bonito. 🫶",
+      "Porque eres una combinación de ternura, carácter y alegría. 🎀",
+      "Porque me gusta descubrir canciones que después me recuerdan a ti. 🎧",
+      "Porque haces que quiera guardar los momentos bonitos en la memoria. 📸",
+      "Porque tienes una forma especial de demostrar cariño. 💝",
+      "Porque me encanta cuando te emocionas por algo que te gusta. 🦋",
+      "Porque incluso a la distancia puedes hacerte sentir cerquita. 🌙",
+      "Porque me gusta aprender cosas nuevas sobre ti. 📖",
+      "Porque tu felicidad también se convierte en una alegría para mí. 💖",
+      "Porque eres mucho más que cualquier descripción bonita que pueda escribir. 🌷",
+      "Porque tienes una esencia que no se puede copiar. ✨",
+      "Porque me gusta imaginar todas las aventuras que todavía puedes vivir. 🗺️",
+      "Porque admiro tu manera de seguir adelante cuando algo se complica. 💪",
+      "Porque mereces que te recuerden lo valiosa que eres. 👑",
+      "Porque tus pequeños gestos pueden significar muchísimo. 🥹",
+      "Porque me encanta cuando me cuentas cómo estuvo tu día. ☀️",
+      "Porque contigo siempre hay algo nuevo que descubrir. 🎁",
+      "Porque haces que una fecha común pueda sentirse especial. 💗",
+      "Porque me gusta la emoción de preparar algo que pueda hacerte sonreír. 🎀",
+      "Porque tienes gustos y detalles que te hacen inconfundible. 🌻",
+      "Porque me encanta cuando compartimos una broma que solo nosotros entendemos. 🤫",
+      "Porque me haces valorar todavía más los pequeños instantes. ⏳",
+      "Porque quiero seguir conociendo tus versiones, tus cambios y tus nuevos sueños. 🌱",
+      "Porque me gusta escucharte hablar de lo que te apasiona. 💬",
+      "Porque tienes una sonrisa que merece aparecer muchísimas veces. 😍",
+      "Porque eres importante sin tener que hacer nada extraordinario. 💞",
+      "Porque me encanta la idea de crear nuevas tradiciones contigo. 🧸",
+      "Porque me haces pensar que todavía quedan muchísimas cosas bonitas por vivir. 🌈",
+      "Porque tu forma de ser puede convertir un instante pequeño en un recuerdo enorme. 💫",
+      "Porque me gusta compartir contigo mis pensamientos y escuchar los tuyos. 🫂",
+      "Porque tienes una manera muy tuya de hacer las cosas. 💕",
+      "Porque deseo que siempre tengas espacio para ser feliz y ser tú misma. 🌷",
+      "Porque me encanta imaginarte cumpliendo todo lo que te propones. 🏆",
+      "Porque tus mensajes inesperados son pequeñas sorpresas para mí. 💌",
+      "Porque me gusta cuando encontramos tiempo para nosotros. 🕰️",
+      "Porque haces que quiera tomar más fotografías de los momentos especiales. 📷",
+      "Porque tienes una belleza que también está en tu forma de tratar a los demás. 🌹",
+      "Porque me encanta tu lado divertido y espontáneo. 🤭",
+      "Porque quiero estar presente para aplaudir tus nuevos comienzos. 🎉",
+      "Porque tus ideas hacen que siempre haya algo interesante de qué hablar. 💡",
+      "Porque me gusta cómo puedes emocionarte con cosas sencillas. 🦋",
+      "Porque eres una persona que vale la pena conocer una y otra vez. 💗",
+      "Porque me recuerdas que el cariño también vive en los detalles. 🎁",
+      "Porque quiero que tengas días llenos de calma y noches llenas de sueños bonitos. 🌙",
+      "Porque me encanta cuando compartes conmigo tus planes. 🗓️",
+      "Porque tu manera de sonreír cuando algo te hace feliz es inolvidable. 🥰",
+      "Porque admiro todo lo que has aprendido y todo lo que todavía puedes lograr. 📚",
+      "Porque contigo una canción puede convertirse en un recuerdo. 🎵",
+      "Porque me gusta pensar en los lugares que algún día podríamos conocer. 🌍",
+      "Porque mereces recibir el mismo cariño bonito que tantas veces das. 💐",
+      "Porque me encanta que seas única, incluso en tus pequeñas manías. 😚",
+      "Porque tienes una historia propia que merece capítulos maravillosos. 📖",
+      "Porque me gusta descubrir qué cosas te hacen reír de verdad. 😂",
+      "Porque quiero seguir celebrando tus cumpleaños y tus pequeñas victorias. 🎂",
+      "Porque haces que la palabra especial tenga un significado más bonito. 💘",
+      "Porque me encanta cuando algo te sale bien y puedo alegrarme contigo. 🥳",
+      "Porque tus sueños merecen alas y todo el tiempo para crecer. 🪽",
+      "Porque me gusta imaginar un futuro lleno de recuerdos nuevos. 🌅",
+      "Porque eres capaz de llenar de color los días más normales. 🎨",
+      "Porque me gusta cómo eres cuando estás emocionada contando algo. 💞",
+      "Porque quiero seguir aprendiendo cuál es tu forma favorita de recibir cariño. 🫶",
+      "Porque tu compañía es un regalo que no doy por sentado. 🎀",
+      "Porque me haces querer cuidar más cada momento que compartimos. 💗",
+      "Porque tienes una mezcla preciosa de dulzura y fortaleza. 🌸",
+      "Porque me encanta cuando nos entendemos con una sola mirada o una frase. 😉",
+      "Porque me gusta que podamos crear recuerdos a nuestra manera. 📸",
+      "Porque deseo que nunca te falten motivos para sentirte orgullosa de ti. 👑",
+      "Porque me encanta la ilusión de sorprenderte con algo pensado para ti. 🎁",
+      "Porque haces que quiera escribirte cosas bonitas, aunque a veces no encuentre las palabras. ✍️",
+      "Porque quiero conocer todos esos lugares que todavía no aparecen en nuestros recuerdos. 🗺️",
+      "Porque me gusta compartir contigo tanto los días emocionantes como los tranquilos. ☁️",
+      "Porque tu existencia merece celebrarse mucho más que una sola vez al año. 🎂💖",
+      "Porque me encanta que seas parte de mis pensamientos bonitos. 💭",
+      "Porque tienes una forma especial de quedarte en el corazón de las personas. 💓",
+      "Porque quiero seguir descubriendo nuevas razones para admirarte. 🌟",
+      "Porque me gusta la historia que estamos construyendo, a nuestro ritmo. 📚",
+      "Porque deseo verte feliz haciendo aquello que te apasiona. 🦋",
+      "Porque eres Ana, y eso ya es una razón preciosa para celebrar. 💗👑",
+      "Porque todavía me quedan muchísimas cosas bonitas por decirte. 💌",
+      "Porque no necesito una ocasión especial para desearte lo mejor. 🌷",
+      "Porque me ilusiona pensar en todas las sonrisas que todavía nos esperan. 😊",
+      "Porque entre tantas personas, me alegra muchísimo haberte encontrado. ❤️",
+      "Porque simplemente eres tú, mi Ana hermosa. Y eso hace que estas 100 razones nunca parezcan suficientes. 💗"
+    ];
+
+    function mostrarRazones() {
+      bienvenida.classList.remove("visible");
+      bienvenida.style.display = "none";
+      recuerdosSeccion.classList.remove("visible");
+      videoSeccion.classList.remove("visible");
+      cartaSeccion.classList.remove("visible");
+      regalosSeccion.classList.remove("visible");
+      razonesSeccion.classList.add("visible");
+      // No reiniciar aquí: al volver a entrar se conserva la última razón descubierta.
+      razonesSeccion.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function descubrirRazon() {
+      if (indiceRazon >= listaRazones.length) return;
+
+      const razon = listaRazones[indiceRazon];
+      indiceRazon++;
+
+      razonTarjeta.classList.remove("animar");
+      void razonTarjeta.offsetWidth;
+      razonNumero.textContent = `RAZÓN ${indiceRazon} 💗`;
+      razonTexto.textContent = razon;
+      razonTarjeta.classList.add("animar");
+
+      razonContador.textContent = `Razón ${indiceRazon} de 100`;
+      progresoRazones.style.width = `${indiceRazon}%`;
+      frascoRazones.classList.remove("destapado");
+      void frascoRazones.offsetWidth;
+      frascoRazones.classList.add("destapado");
+
+      if (indiceRazon === listaRazones.length) {
+        descubrirRazonBtn.hidden = true;
+        reiniciarRazonesBtn.hidden = false;
+        razonFinal.hidden = false;
+        razonContador.textContent = "¡100 de 100 razones descubiertas! 💗";
+        setTimeout(() => razonFinal.scrollIntoView({ behavior: "smooth", block: "center" }), 250);
+      }
+    }
+
+    function reiniciarRazones() {
+      indiceRazon = 0;
+      razonNumero.textContent = "UN DETALLE PARA TI 💗";
+      razonTexto.textContent = "Pulsa el botón para descubrir la primera razón. 🥹";
+      razonContador.textContent = "Razón 0 de 100";
+      progresoRazones.style.width = "0%";
+      descubrirRazonBtn.hidden = false;
+      reiniciarRazonesBtn.hidden = true;
+      razonFinal.hidden = true;
+      frascoRazones.classList.remove("destapado");
+    }
+
+    function volverABienvenidaDesdeRazones() {
+      razonesSeccion.classList.remove("visible");
+      bienvenida.style.display = "";
+      bienvenida.classList.add("visible");
+      bienvenida.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+
+
+    const escenasHistoria = [
+      {
+        simbolo: "🌌",
+        titulo: "Para ti, mi Corazón de Melón",
+        texto: "Hay regalos que no necesitan envoltura. Este pequeño universo está hecho para recordarte lo especial que eres para mí."
+      },
+      {
+        simbolo: "✨",
+        titulo: "Entre millones de estrellas",
+        texto: "En un cielo inmenso, cada estrella tiene su propio brillo. Y entre tantas, hay una que siempre consigue llamar mi atención: tú."
+      },
+      {
+        simbolo: "💫",
+        titulo: "Llegaste a iluminar mis días",
+        texto: "A veces basta una conversación, una sonrisa o un instante contigo para convertir un día normal en uno que quiero recordar."
+      },
+      {
+        simbolo: "🌷",
+        titulo: "Me encanta tu forma de ser",
+        texto: "Tu manera de hablar, tus ocurrencias, tu sonrisa y esos pequeños detalles que quizá no notas, pero que hacen que seas tú."
+      },
+      {
+        simbolo: "💗",
+        titulo: "Lo bonito está en los detalles",
+        texto: "No necesito que todo sea perfecto. Me basta con la ilusión de compartir momentos, aprender juntos y seguir descubriendo cosas de ti."
+      },
+      {
+        simbolo: "🌙",
+        titulo: "Todavía nos esperan muchas historias",
+        texto: "Quiero que nos queden lugares por conocer, canciones por dedicar, risas por compartir y recuerdos que algún día nos hagan sonreír."
+      },
+      {
+        simbolo: "🫶",
+        titulo: "Hoy celebramos tu vida",
+        texto: "Deseo que este nuevo año te regale motivos para sonreír, sueños que se cumplan y mucha felicidad. Te mereces cosas hermosas."
+      },
+      {
+        simbolo: "❤️",
+        titulo: "Feliz cumpleaños, Ana",
+        texto: "Gracias por existir y por dejarme formar parte de tu mundo. Esta historia no termina aquí: apenas estamos escribiendo sus siguientes capítulos. Te quiero, mi Corazón de Melón."
+      }
+    ];
+
+    const segundosPorEscena = 12;
+    let escenaActual = 0;
+    let segundosEscena = 0;
+    let temporizadorVideo = null;
+    let videoIniciado = false;
+    let videoPausado = false;
+
+    function mostrarVideo() {
+      detenerTemporizadorVideo();
+      bienvenida.classList.remove("visible");
+      bienvenida.style.display = "none";
+      recuerdosSeccion.classList.remove("visible");
+      cartaSeccion.classList.remove("visible");
+      regalosSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      videoSeccion.classList.add("visible");
+      reiniciarEstadoVisualVideo();
+      videoSeccion.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function volverABienvenidaDesdeVideo() {
+      detenerTemporizadorVideo();
+      if (musicaVideo) musicaVideo.pause();
+      videoSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      bienvenida.style.display = "";
+      bienvenida.classList.add("visible");
+      bienvenida.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function pintarEscenaVideo() {
+      const escena = escenasHistoria[escenaActual];
+      escenaVideo.style.animation = "none";
+      void escenaVideo.offsetWidth;
+      escenaVideo.style.animation = "";
+      simboloVideo.textContent = escena.simbolo;
+      tituloEscena.textContent = escena.titulo;
+      textoEscena.textContent = escena.texto;
+      numeroEscena.textContent = `Escena ${escenaActual + 1} de ${escenasHistoria.length}`;
+      actualizarProgresoVideo();
+    }
+
+    function actualizarProgresoVideo() {
+      const total = escenasHistoria.length * segundosPorEscena;
+      const transcurrido = escenaActual * segundosPorEscena + segundosEscena;
+      const restante = Math.max(0, total - transcurrido);
+      const minutos = String(Math.floor(restante / 60)).padStart(2, "0");
+      const segundos = String(restante % 60).padStart(2, "0");
+      tiempoVideo.textContent = `${minutos}:${segundos}`;
+      barraVideo.style.width = `${(transcurrido / total) * 100}%`;
+    }
+
+    function reiniciarEstadoVisualVideo() {
+      escenaActual = 0;
+      segundosEscena = 0;
+      videoIniciado = false;
+      videoPausado = false;
+      pintarEscenaVideo();
+      iniciarVideoBtn.hidden = false;
+      iniciarVideoBtn.textContent = "▶ Comenzar historia";
+      pausarVideoBtn.hidden = true;
+      siguienteVideoBtn.hidden = true;
+      reiniciarVideoBtn.hidden = true;
+    }
+
+    function detenerTemporizadorVideo() {
+      if (temporizadorVideo) {
+        clearInterval(temporizadorVideo);
+        temporizadorVideo = null;
+      }
+    }
+
+    function iniciarHistoria() {
+      if (escenaActual === escenasHistoria.length - 1 && segundosEscena >= segundosPorEscena) {
+        reiniciarEstadoVisualVideo();
+      }
+      if (!videoIniciado) {
+        videoIniciado = true;
+        iniciarVideoBtn.hidden = true;
+        pausarVideoBtn.hidden = false;
+        siguienteVideoBtn.hidden = false;
+        if (musicaVideo) {
+          musicaVideo.volume = 0.55;
+          const intento = musicaVideo.play();
+          if (intento && typeof intento.catch === "function") intento.catch(() => {});
+        }
+        temporizadorVideo = setInterval(avanzarRelojVideo, 1000);
+      } else if (videoPausado) {
+        alternarPausaVideo();
+      }
+    }
+
+    function avanzarRelojVideo() {
+      segundosEscena++;
+      if (segundosEscena >= segundosPorEscena) {
+        if (escenaActual < escenasHistoria.length - 1) {
+          escenaActual++;
+          segundosEscena = 0;
+          pintarEscenaVideo();
+        } else {
+          terminarHistoria();
+          return;
+        }
+      }
+      actualizarProgresoVideo();
+    }
+
+    function alternarPausaVideo() {
+      if (!videoIniciado) return;
+      videoPausado = !videoPausado;
+      if (videoPausado) {
+        detenerTemporizadorVideo();
+        if (musicaVideo) musicaVideo.pause();
+        pausarVideoBtn.textContent = "▶ Reanudar";
+      } else {
+        temporizadorVideo = setInterval(avanzarRelojVideo, 1000);
+        if (musicaVideo) {
+          const intento = musicaVideo.play();
+          if (intento && typeof intento.catch === "function") intento.catch(() => {});
+        }
+        pausarVideoBtn.textContent = "Ⅱ Pausar";
+      }
+    }
+
+    function siguienteEscena() {
+      if (!videoIniciado) return;
+      if (escenaActual < escenasHistoria.length - 1) {
+        escenaActual++;
+        segundosEscena = 0;
+        pintarEscenaVideo();
+      } else {
+        terminarHistoria();
+      }
+    }
+
+    function terminarHistoria() {
+      detenerTemporizadorVideo();
+      if (musicaVideo) musicaVideo.pause();
+      videoIniciado = false;
+      videoPausado = false;
+      segundosEscena = segundosPorEscena;
+      actualizarProgresoVideo();
+      iniciarVideoBtn.hidden = true;
+      pausarVideoBtn.hidden = true;
+      siguienteVideoBtn.hidden = true;
+      reiniciarVideoBtn.hidden = false;
+      tiempoVideo.textContent = "FIN 💗";
+    }
+
+    function reiniciarHistoria() {
+      detenerTemporizadorVideo();
+      if (musicaVideo) {
+        musicaVideo.pause();
+        musicaVideo.currentTime = 0;
+      }
+      reiniciarEstadoVisualVideo();
+      iniciarHistoria();
+    }
+
+
+
+    // MOSTRAR NUESTROS RECUERDOS
+    function mostrarRecuerdos() {
+      bienvenida.classList.remove("visible");
+      bienvenida.style.display = "none";
+      videoSeccion.classList.remove("visible");
+      cartaSeccion.classList.remove("visible");
+      regalosSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      recuerdosSeccion.classList.add("visible");
+      recuerdosSeccion.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function volverABienvenidaDesdeRecuerdos() {
+      cerrarRecuerdo();
+      recuerdosSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      bienvenida.style.display = "";
+      bienvenida.classList.add("visible");
+      bienvenida.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function abrirRecuerdo(ruta, descripcion) {
+      imagenAmpliada.src = ruta;
+      imagenAmpliada.alt = descripcion;
+      visorRecuerdo.hidden = false;
+    }
+
+    function cerrarRecuerdo() {
+      visorRecuerdo.hidden = true;
+      imagenAmpliada.src = "";
+    }
+
+    // ABRIR LA CAJA PRINCIPAL
+    function abrirRegaloPrincipal() {
+
+      if (regaloPrincipal.classList.contains("abierto")) {
+        return;
+      }
+
+      regaloPrincipal.classList.add("abierto");
+
+      setTimeout(() => {
+        inicio.hidden = true;
+        bienvenida.classList.add("visible");
+      }, 900);
+    }
+
+    // MOSTRAR LOS TRES REGALOS
+    function mostrarRegalos() {
+
+      bienvenida.classList.remove("visible");
+      bienvenida.style.display = "none";
+
+      recuerdosSeccion.classList.remove("visible");
+      videoSeccion.classList.remove("visible");
+      cartaSeccion.classList.remove("visible");
+      razonesSeccion.classList.remove("visible");
+      regalosSeccion.classList.add("visible");
+      regalosSeccion.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    // MENSAJES E IMÁGENES DE LOS TRES REGALOS
+    const mensajesRegalos = {
+      ladybug: {
+        emoji: "🐞❤️",
+        titulo: "Ladybug — Mi suerte",
+        imagen: "./imagenes/regalos/ladybug.png",
+        alt: "Ladybug y Cat Noir abrazados bajo un cielo de tonos rosados",
+        texto:
+          "A veces la suerte no llega como algo extraordinario; a veces llega en forma de una persona que, sin proponérselo, vuelve más bonitos los días normales. Para mí, conocerte ha sido así. Me encanta compartir contigo mis ocurrencias, descubrir nuevas cosas a tu lado y encontrar motivos para sonreír incluso en los días complicados. No necesito que todo sea perfecto: me gusta que seas tú quien forme parte de mis momentos favoritos.",
+        frase:
+          "Si tuviera que volver a encontrar mi buena suerte, volvería a buscarte a ti. ❤️"
+      },
+
+      cat: {
+        emoji: "🐈‍⬛💚",
+        titulo: "Cat Noir — Mi lugar seguro",
+        imagen: "./imagenes/regalos/cat-noir.png",
+        alt: "Ladybug y Cat Noir sentados juntos bajo la luna en París",
+        texto:
+          "Hay personas que llegan a tu vida y, sin darse cuenta, terminan convirtiéndose en una de tus partes favoritas de ella. Tú eres esa persona para mí. No necesito que todos los días sean perfectos, ni que siempre tengamos las palabras correctas. Me basta con poder compartir contigo mis tonterías, mis sueños, mis días buenos y también aquellos en los que no todo sale como esperaba. Quiero que nunca dudes de lo importante que eres para mí.",
+        frase:
+          "Si pudiera elegir una y otra vez con quién compartir mis aventuras y mis recuerdos, volvería a elegirte a ti. 💚"
+      },
+
+      serpiente: {
+        emoji: "🐍💚",
+        titulo: "Serpiente — Nuestro futuro",
+        imagen: "./imagenes/regalos/serpiente.png",
+        alt: "La pareja con trajes verdes junto al símbolo luminoso del Miraculous de la Serpiente",
+        texto:
+          "El Miraculous de la Serpiente tiene algo que me gusta mucho: la posibilidad de volver a intentarlo. Y si algo deseo para nosotros es eso, que nunca nos falten las ganas de escucharnos, aprender y seguir construyendo momentos juntos. Todavía hay lugares por conocer, risas que compartir, fotografías que tomar y recuerdos que ni siquiera imaginamos. No sé exactamente qué nos espera, pero sí sé que me ilusiona pensar en todo lo que aún podemos vivir.",
+        frase:
+          "No necesito conocer cada capítulo de nuestro futuro; me ilusiona descubrirlo contigo, paso a paso. 💚"
+      }
+    };
+
+    // ABRIR UNA CAJA Y ACTUALIZAR TODO EL PANEL
+    function abrirRegaloEspecial(tipo) {
+      const regalo = mensajesRegalos[tipo];
+      if (!regalo) return;
+
+      const cajas = {
+        ladybug: document.getElementById("cajaLadybug"),
+        cat: document.getElementById("cajaCat"),
+        serpiente: document.getElementById("cajaSerpiente")
+      };
+
+      if (regaloActual) {
+        regaloActual.classList.remove("abierto");
+      }
+
+      regaloActual = cajas[tipo];
+      if (regaloActual) regaloActual.classList.add("abierto");
+
+      const imagenMensaje = document.getElementById("imagenMensaje");
+      const emojiMensaje = document.getElementById("emojiMensaje");
+      const tituloMensaje = document.getElementById("tituloMensaje");
+      const textoMensaje = document.getElementById("textoMensaje");
+      const fraseMensaje = document.getElementById("fraseMensaje");
+
+      imagenMensaje.src = regalo.imagen;
+      imagenMensaje.alt = regalo.alt;
+      emojiMensaje.textContent = regalo.emoji;
+      tituloMensaje.textContent = regalo.titulo;
+      textoMensaje.textContent = regalo.texto;
+      fraseMensaje.textContent = regalo.frase;
+
+      mensajeRegalo.dataset.regalo = tipo;
+      mensajeRegalo.hidden = false;
+      mensajeRegalo.classList.remove("visible");
+      void mensajeRegalo.offsetWidth;
+      mensajeRegalo.classList.add("visible");
+
+      mensajeRegalo.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    // CERRAR EL PANEL DEL REGALO
+    function cerrarRegaloEspecial() {
+      mensajeRegalo.classList.remove("visible");
+      mensajeRegalo.hidden = true;
+      mensajeRegalo.removeAttribute("data-regalo");
+
+      if (regaloActual) {
+        regaloActual.classList.remove("abierto");
+        regaloActual = null;
+      }
+    }
+
+    // VOLVER A LA BIENVENIDA
+    function volverABienvenida() {
+
+      cerrarRegaloEspecial();
+
+      regalosSeccion.classList.remove("visible");
+
+      razonesSeccion.classList.remove("visible");
+      bienvenida.style.display = "";
+      bienvenida.classList.add("visible");
+
+      bienvenida.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  </script>
+
+</body>
+</html>
